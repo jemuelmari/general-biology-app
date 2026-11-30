@@ -115,7 +115,13 @@
   }
 
   const progress = getProgress(lrn);
-  const scores = getScores(lrn);
+  const scores = (() => {
+    const raw = getScores(lrn);
+    if (!window.Retake) return raw;
+    const out = Object.assign({}, raw);
+    ['biol1', 'biol2'].forEach((sj) => { if (raw[sj]) out[sj] = Retake.gradeView(raw[sj]); });
+    return out;
+  })();
   const badges = getBadges(lrn);
 
   function computeStanding() {

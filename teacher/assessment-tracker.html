@@ -68,6 +68,7 @@
   <script src="../config.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/app.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/store.js?v=2.4.2-4b8c4cb"></script>
+  <script src="../assets/js/retake.js?v=1.0.0"></script>
   <script src="../assets/js/transmutation.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/teacher-auth.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/teacher-sync-auto.js?v=2.4.2-4b8c4cb"></script>
@@ -153,7 +154,7 @@
 
         // Compute data (SAME as original)
         const data = users.map((u) => {
-          const scores = Store.getScores(u.lrn)[subject] || {};
+          const scores = window.Retake ? Retake.gradeView(Store.getScores(u.lrn)[subject] || {}) : (Store.getScores(u.lrn)[subject] || {});
           const quizzes = Object.values(scores.quizzes || {}).filter((q) => q && q.total);
           const sts = Object.values(scores.st || {}).filter((s) => s && s.total);
           const te = Object.values(scores.te || {}).filter((t) => t && t.total);

@@ -166,6 +166,45 @@ const Store = (() => {
     return scores[subject][type][id];
   }
 
+  /* ---------- Retakes (Remediation): scores[subject].retakes[aid] = { attempts:[...] } ---------- */
+  function mergeRetakeRecord(a, b) {
+    if (!a || typeof a !== 'object') return b || a;
+    if (!b || typeof b !== 'object') return a;
+    const seen = {}, all = [];
+    (a.attempts || []).concat(b.attempts || []).forEach((x) => {
+      if (!x || typeof x !== 'object') return;
+      const tt = Date.parse(x.timestamp || ''); const k = isNaN(tt) ? String(x.timestamp || '') : String(Math.floor(tt / 1000));
+      if (seen[k]) { if (!seen[k].formCode && x.formCode) Object.assign(seen[k], JSON.parse(JSON.stringify(x))); return; }
+      seen[k] = JSON.parse(JSON.stringify(x)); all.push(seen[k]);
+    });
+    const t = (o) => { const v = Date.parse((o && (o.timestamp || o.at)) || ''); return isNaN(v) ? 0 : v; };
+    all.sort((x, y) => t(x) - t(y));
+    all.forEach((x, i) => { x.n = i + 1; });
+    const out = { attempts: all, extraAllowed: Math.max(Number(a.extraAllowed) || 0, Number(b.extraAllowed) || 0) };
+    const p = (t(a.practice) >= t(b.practice) ? a.practice : b.practice) || null;
+    if (p) out.practice = p;
+    out.updatedAt = (a.updatedAt || '') > (b.updatedAt || '') ? a.updatedAt : (b.updatedAt || a.updatedAt || '');
+    return out;
+  }
+
+  /** Add a retake attempt (patch.attempt), practice result (patch.practice) or extraAllowed. */
+  function saveRetake(lrn, subject, aid, patch) {
+    const normalized = normalizeLRN(lrn);
+    const scores = _rawScores(normalized);
+    if (!scores[subject]) scores[subject] = {};
+    if (!scores[subject].retakes) scores[subject].retakes = {};
+    const inc = { attempts: patch.attempt ? [patch.attempt] : [], extraAllowed: patch.extraAllowed || 0, updatedAt: new Date().toISOString() };
+    if (patch.practice) inc.practice = patch.practice;
+    scores[subject].retakes[aid] = mergeRetakeRecord(scores[subject].retakes[aid] || { attempts: [] }, inc);
+    _set(`${NS}scores_${normalized}`, scores);
+    return scores[subject].retakes[aid];
+  }
+
+  function getRetake(lrn, subject, aid) {
+    const s = _rawScores(normalizeLRN(lrn));
+    return (s[subject] && s[subject].retakes && s[subject].retakes[aid]) || null;
+  }
+
   function deleteScore(lrn, subject, type, id) {
     const normalized = normalizeLRN(lrn);
     const scores = _rawScores(normalized);
@@ -325,7 +364,7 @@ const Store = (() => {
     getAllUsers, saveUser, getUser, deleteUser,
     setSession, getSession, clearSession, getCurrentUser,
     getProgress, saveProgress, markDayComplete,
-    getScores, saveScore, deleteScore, saveActivity,
+    getScores, saveScore, deleteScore, saveActivity, saveRetake, getRetake, mergeRetakeRecord,
     getPoints, mergePoints,
     getBadges, awardBadge,
     getDailyPoints, addDailyPoints, setDailyPointsBest, cleanText,

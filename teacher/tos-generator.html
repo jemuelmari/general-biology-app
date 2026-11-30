@@ -45,7 +45,7 @@
   <main class="container" style="padding-top:24px;padding-bottom:64px;">
     <div class="card no-print">
       <h2 style="color:var(--color-primary-dark);margin-top:0;">Table of Specifications</h2>
-      <p class="text-muted">Built from the actual published test: competencies, number of days each was taught, item counts, Bloom levels (70% LOTS : 30% HOTS) and item placement.</p>
+      <p class="text-muted">Built from the actual published test: competencies, Budget of Work hours (1 day = 1 hour) and % Weight, item counts, Bloom levels (70% LOTS : 30% HOTS) and item placement.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:end;">
         <div><label class="form-label">Subject</label>
           <select id="tos-subject" class="form-control"><option value="biol1">General Biology 1</option><option value="biol2">General Biology 2</option></select></div>
@@ -66,6 +66,7 @@
       </div>
     </div>
 
+    <div id="te-final" class="no-print"></div>
     <div class="card" id="tos-out"></div>
     <div class="card" id="mll-out"></div>
   </main>
@@ -76,6 +77,8 @@
   <script src="../assets/js/app.js?v=2.6.0"></script>
   <script src="../assets/js/store.js?v=2.6.0"></script>
   <script src="../assets/js/teacher-auth.js?v=2.6.0"></script>
+  <script src="../assets/js/teacher-sync-auto.js?v=2.6.0"></script>
+  <script src="../assets/js/exam-blueprint.js?v=1.0.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
   <script>
     (function () {
@@ -101,17 +104,99 @@
         const comp = await getJson(`../data/${subject}-competencies.json`);
         const info = {}, order = [];
         (comp.contentAreas || []).forEach((ca) => (ca.competencies || []).forEach((c) => { info[c.code] = { desc: c.desc, area: ca.title }; order.push(c.code); }));
-        const days = {}, firstWeek = {};
+        const days = {}, firstWeek = {}, daysW = {};
         for (let w = 1; w <= 10; w++) {
           try {
             const wk = await getJson(`../student/${subject}/week${w}/week${w}.json`);
             (wk.days || []).forEach((d) => {
               const cs = splitCodes(d.competency);
-              cs.forEach((c) => { days[c] = (days[c] || 0) + 1 / cs.length; if (!firstWeek[c]) firstWeek[c] = w; });
+              cs.forEach((c) => {
+                days[c] = (days[c] || 0) + 1 / cs.length; if (!firstWeek[c]) firstWeek[c] = w;
+                daysW[w] = daysW[w] || {}; daysW[w][c] = (daysW[w][c] || 0) + 1 / cs.length;
+              });
             });
           } catch (e) { /* missing week */ }
         }
-        return { info, order, days, firstWeek };
+        return { info, order, days, firstWeek, daysW };
+      }
+
+      // ST1 + ST2 MPS per competency, ALL sections, least learned first (basis of the Term Exam)
+      function stRanking(subject) {
+        const per = {};
+        Store.getAllUsers().forEach((u) => {
+          const st = ((Store.getScores(u.lrn) || {})[subject] || {}).st || {};
+          [subject + '-st1', subject + '-st2'].forEach((id) => {
+            const e = st[id];
+            if (!e || !Array.isArray(e.breakdown)) return;
+            e.breakdown.forEach((b) => {
+              const c = b.competency; if (!c) return;
+              per[c] = per[c] || { c: 0, n: 0 };
+              per[c].n++;
+              if (b.isCorrect || (b.given !== undefined && b.given === b.correct)) per[c].c++;
+            });
+          });
+        });
+        return Object.keys(per).map((code) => ({ code, mps: Math.round(per[code].c / per[code].n * 1000) / 10, n: per[code].n }))
+          .sort((a, b) => a.mps - b.mps || a.code.localeCompare(b.code));
+      }
+
+      let TE = null;   // { aid, finalized, blueprint, poolSize } for the Term Exam
+      function renderTEFinal(ctx) {
+        const box = document.getElementById('te-final');
+        if (!TE) { box.innerHTML = ''; return; }
+        const bp = TE.blueprint || {};
+        const least = (bp.least || []).map((r) => `<li><strong>${esc(r.code)}</strong> — ${esc((ctx.info[r.code] || {}).desc || '')} · MPS ${esc(r.mps)}%</li>`).join('');
+        const oldRule = TE.finalized && !(bp.rule && bp.rule.basis === 'hours');
+        const mix = `${bp.lots} LOTS / ${bp.hots} HOTS`;
+        if (TE.finalized) {
+          box.innerHTML = `<div class="alert alert-success" style="margin-bottom:16px;"><strong>🔒 Naka-finalize ang Term Exam</strong> (${esc(new Date(bp.savedAt || bp.createdAt).toLocaleString())}) · ${bp.total} items · ${mix}
+            <div class="text-small" style="margin-top:4px;">Ito ang mga tanong sa online TE, Print Exam, TOS, Item Analysis at Paper Answers.</div>
+            ${least ? '<div class="text-small" style="margin-top:6px;">★ Least learned (ST1 + ST2) — bantayan sa Item Analysis at Remediation:</div><ol class="text-small" style="margin:4px 0 0 18px;">' + least + '</ol>' : ''}
+            ${oldRule ? '<div class="text-small" style="margin-top:8px;padding:8px 10px;background:#fff3e0;border-radius:8px;color:#e65100;"><strong>⚠️ Luma ang pagkaka-finalize</strong> (+3 items sa least learned). Hindi ito sumusunod sa oras ng Budget of Work. Pindutin ang <strong>Unfinalize</strong>, tapos <strong>Finalize TE</strong> ulit — kung wala pang kumuha ng TE.</div>' : ''}
+            <button class="btn btn-outline" id="te-unfinalize" style="margin-top:10px;font-size:0.8rem;">🔓 Unfinalize</button></div>`;
+          document.getElementById('te-unfinalize').onclick = unfinalizeTE;
+        } else {
+          box.innerHTML = `<div class="alert alert-warning" style="margin-bottom:16px;"><strong>📝 DRAFT — hindi pa naka-finalize ang Term Exam.</strong> ${bp.total} items · ${mix}
+            <div class="text-small" style="margin-top:4px;">Mula sa ${TE.poolSize} tanong: ang bilang ng items bawat competency ay ayon sa <strong>oras sa Budget of Work</strong> (% Weight = oras ÷ kabuuang oras), 70% LOTS / 30% HOTS.${least ? ' May ★ ang Top ' + (bp.least || []).length + ' least learned (ST1 + ST2) — hindi nito binabago ang bilang ng items.' : ''}
+            Pindutin ang <strong>Finalize TE</strong> para ito na ang gamitin ng lahat. Gawin ito kapag naka-sync na ang ST1 at ST2 ng lahat, at bago mag-print o magbukas ng TE.</div>
+            ${least ? '<ol class="text-small" style="margin:6px 0 0 18px;">' + least + '</ol>' : ''}
+            <button class="btn btn-primary" id="te-finalize" style="margin-top:10px;font-size:0.85rem;">✅ Finalize TE</button></div>`;
+          document.getElementById('te-finalize').onclick = finalizeTE;
+        }
+      }
+
+      function teTakers(aid, subject) {
+        return Store.getAllUsers().filter((u) => {
+          const e = ((((Store.getScores(u.lrn) || {})[subject] || {}).te) || {})[aid];
+          return e && e.score != null && !e.removed;
+        }).length;
+      }
+      async function finalizeTE() {
+        if (!TE || TE.finalized) return;
+        const subject = document.getElementById('tos-subject').value;
+        const takers = teTakers(TE.aid, subject);
+        if (!confirm(`I-finalize ang Term Exam gamit ang ${TE.blueprint.total} items na ito?\n\n` +
+          (takers ? `⚠️ ${takers} estudyante ang may TE score na. Ang mga susunod na kukuha ay makakakuha ng ibang set ng tanong.\n\n` : '') +
+          'Pagkatapos nito, i-print ulit ang exam sa Print Exam.')) return;
+        const btn = document.getElementById('te-finalize');
+        btn.disabled = true; btn.textContent = '⏳ Saving…';
+        try {
+          await ExamBlueprint.save(TE.aid, TE.blueprint);
+          APP.toast('✅ Naka-finalize na ang Term Exam', 'success', 4000);
+          await renderTOS();
+        } catch (e) {
+          APP.toast('❌ ' + e.message, 'danger', 7000);
+          btn.disabled = false; btn.textContent = '✅ Finalize TE';
+        }
+      }
+      async function unfinalizeTE() {
+        if (!TE) return;
+        const subject = document.getElementById('tos-subject').value;
+        const takers = teTakers(TE.aid, subject);
+        if (!confirm('I-unfinalize ang Term Exam?\n\n' + (takers ? `⚠️ ${takers} estudyante ang may TE score na. Kapag nag-finalize ulit, puwedeng magbago ang mga tanong.\n\n` : '') +
+          'Babalik sa draft, at ang default na 60 tanong ang lalabas hangga\'t hindi ka nagfi-finalize ulit.')) return;
+        try { await ExamBlueprint.clear(TE.aid); APP.toast('Unfinalized', 'info', 3000); await renderTOS(); }
+        catch (e) { APP.toast('❌ ' + e.message, 'danger', 7000); }
       }
 
       async function renderTOS() {
@@ -122,6 +207,24 @@
         let bank, ctx;
         try { [bank, ctx] = await Promise.all([getJson(`../data/${subject}-${test}.json`), context(subject)]); }
         catch (e) { out.innerHTML = '<div class="alert alert-danger">Could not load the test: ' + esc(e.message) + '</div>'; return; }
+        // Term Exam pool: describe the finalized 60, or a draft from the current ST1 + ST2 results
+        TE = null;
+        let leastRank = {};
+        // Budget of Work hours inside this test's coverage (1 teaching day = 1 hour)
+        const wk = String(bank.coverage || '').match(/(\d+)\D+(\d+)/);
+        const w0 = wk ? +wk[1] : 1, w1 = wk ? +wk[2] : 10;
+        const hours = {};
+        for (let w = w0; w <= w1; w++) Object.keys(ctx.daysW[w] || {}).forEach((c) => { hours[c] = (hours[c] || 0) + ctx.daysW[w][c]; });
+        if (test !== 'te' && window.ExamBlueprint && ExamBlueprint.isPool(bank)) bank = ExamBlueprint.applyDefault(bank);
+        if (test === 'te' && window.ExamBlueprint && ExamBlueprint.isPool(bank)) {
+          const aid = subject + '-te';
+          const saved = await ExamBlueprint.get(aid, { fresh: true });
+          const chosen = saved || ExamBlueprint.build(bank, stRanking(subject), { hours });
+          TE = { aid, finalized: !!saved, blueprint: chosen, poolSize: bank.items.length };
+          (chosen.least || []).forEach((r, i) => { leastRank[r.code] = i + 1; });
+          bank = await ExamBlueprint.apply(bank, aid, { blueprint: chosen });
+        }
+        renderTEFinal(ctx);
         const items = bank.items || [];
         const rows = {};
         items.forEach((q, i) => {
@@ -131,11 +234,17 @@
           const b = BLOOMS.indexOf(q.bloomLevel) >= 0 ? q.bloomLevel : 'Unspecified';
           r.blooms[b] = (r.blooms[b] || 0) + 1;
         });
+        // every competency taught in the coverage weeks is a row (0 items = not tested)
+        Object.keys(hours).forEach((c) => { if (!rows[c]) rows[c] = { code: c, items: [], blooms: {} }; });
         const codes = Object.keys(rows).sort((a, b) => {
           const ia = ctx.order.indexOf(a), ib = ctx.order.indexOf(b);
           return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
         });
+        ctx = Object.assign({}, ctx, { days: hours });
         const totalDays = codes.reduce((s, c) => s + (ctx.days[c] || 0), 0);
+        // standard TOS: items = hours ÷ total hours × number of items (largest remainder)
+        const expected = window.ExamBlueprint && ExamBlueprint.allocateByHours ? ExamBlueprint.allocateByHours(codes.filter((c) => hours[c]), hours, items.length) : {};
+        const offBOW = codes.filter((c) => expected[c] && expected[c].items !== rows[c].items.length);
         const tot = { items: 0, days: 0, blooms: {} };
         const ranges = (nums) => {
           const out = []; let s = nums[0], p = nums[0];
@@ -149,10 +258,10 @@
           const r = rows[c], d = ctx.days[c] || 0;
           tot.items += r.items.length; tot.days += d;
           BLOOMS.forEach((b) => { tot.blooms[b] = (tot.blooms[b] || 0) + (r.blooms[b] || 0); });
-          return `<tr><td class="n">${idx + 1}</td><td><strong>${esc(c)}</strong><br>${esc((ctx.info[c] || {}).desc || '')}</td>
+          return `<tr><td class="n">${idx + 1}</td><td><strong>${esc(c)}</strong><br>${esc((ctx.info[c] || {}).desc || '')}${leastRank[c] ? `<div style="font-size:0.75rem;color:#c62828;font-weight:700;">★ Least learned #${leastRank[c]} (ST1 + ST2)</div>` : ''}</td>
             <td class="n">${ctx.firstWeek[c] || '—'}</td><td class="n">${d ? Math.round(d * 10) / 10 : '—'}</td>
             <td class="n">${totalDays ? Math.round(d / totalDays * 1000) / 10 + '%' : '—'}</td>
-            <td class="n"><strong>${r.items.length}</strong></td>
+            <td class="n"><strong>${r.items.length}</strong>${expected[c] && expected[c].items !== r.items.length ? `<div style="font-size:0.7rem;color:#c62828;" title="Ayon sa oras: ${expected[c].items}">⚠️ BOW ${expected[c].items}</div>` : ''}</td>
             ${BLOOMS.map((b) => `<td class="n">${r.blooms[b] || ''}</td>`).join('')}
             <td style="font-size:0.78rem;">${ranges(r.items)}</td></tr>`;
         }).join('');
@@ -161,7 +270,7 @@
         const hots = tagged - lots;
         const lp = tagged ? Math.round(lots / tagged * 100) : 0;
         const ok = tagged === items.length && Math.abs(lp - 70) <= 2;
-        TOS = {
+        TOS = window.__TOS = {
           title: bank.title || test.toUpperCase(),
           subjectName: subject === 'biol1' ? 'General Biology 1' : 'General Biology 2',
           coverage: bank.coverage || '', items: items.length, minutes: Math.round((bank.timeLimit || 0) / 60),
@@ -169,7 +278,7 @@
           rows: codes.map((c, idx) => {
             const r = rows[c], d = ctx.days[c] || 0;
             return {
-              no: idx + 1, code: c, desc: (ctx.info[c] || {}).desc || '', week: ctx.firstWeek[c] || '—',
+              no: idx + 1, code: c, desc: (ctx.info[c] || {}).desc || '', week: ctx.firstWeek[c] || '—', least: leastRank[c] || null,
               days: d ? String(Math.round(d * 10) / 10) : '—', pct: totalDays ? Math.round(d / totalDays * 1000) / 10 + '%' : '—',
               items: r.items.length, blooms: BLOOMS.map((b) => r.blooms[b] || ''), placement: ranges(r.items)
             };
@@ -192,7 +301,7 @@
           <div style="overflow:auto;margin-top:12px;">
           <table class="tos-table">
             <thead>
-              <tr><th rowspan="2">#</th><th rowspan="2">Learning Competency</th><th rowspan="2">Week</th><th rowspan="2">No. of Days</th><th rowspan="2">% of Time</th><th rowspan="2">No. of Items</th>
+              <tr><th rowspan="2">#</th><th rowspan="2">Learning Competency</th><th rowspan="2">Week</th><th rowspan="2">No. of Hours (BOW)</th><th rowspan="2">% Weight</th><th rowspan="2">No. of Items</th>
                 <th colspan="2">LOTS (70%)</th><th colspan="4">HOTS (30%)</th><th rowspan="2">Item Placement</th></tr>
               <tr>${BLOOMS.map((b) => `<th title="${b}">${SHORT[b]}</th>`).join('')}</tr>
             </thead>
@@ -201,6 +310,7 @@
               ${BLOOMS.map((b) => `<td class="n">${tot.blooms[b] || 0}</td>`).join('')}<td></td></tr></tfoot>
           </table></div>
           <p class="text-small text-muted" style="margin-top:8px;">R = Remembering · U = Understanding · Ap = Applying · An = Analyzing · E = Evaluating · C = Creating. Item numbers follow the Master copy in Print Exam (Set A/B are shuffled).</p>
+          ${offBOW.length ? `<div class="alert alert-warning">⚠️ ${offBOW.length} competency ang hindi tugma ang bilang ng items sa oras ng Budget of Work (items = oras ÷ kabuuang oras × ${items.length}). Aayusin ito ng mga bagong tanong sa question bank.</div>` : `<div class="alert alert-success" style="padding:8px 12px;">✅ Tugma sa Budget of Work: items = oras ÷ kabuuang oras × ${items.length}, bawat competency.</div>`}
           ${tagged < items.length ? `<div class="alert alert-warning">⚠️ ${items.length - tagged} item(s) have no Bloom level in the question bank.</div>` : ''}
           <div class="print-only" style="margin-top:36px;display:flex;justify-content:space-between;">
             <div>Prepared by:<br><br><strong>${esc(CONFIG.DEVELOPER.name)}</strong><br>${esc(CONFIG.DEVELOPER.position)}</div>
@@ -291,13 +401,13 @@
         const short = ['R', 'U', 'Ap', 'An', 'E', 'C'];
         const head1 = new D.TableRow({ tableHeader: true, children: [
           cell('#', Object.assign({ rows: 2, w: W[0] }, H)), cell('Learning Competency', Object.assign({ rows: 2, w: W[1] }, H)),
-          cell('Week', Object.assign({ rows: 2, w: W[2] }, H)), cell('No. of Days', Object.assign({ rows: 2, w: W[3] }, H)),
-          cell('% of Time', Object.assign({ rows: 2, w: W[4] }, H)), cell('No. of Items', Object.assign({ rows: 2, w: W[5] }, H)),
+          cell('Week', Object.assign({ rows: 2, w: W[2] }, H)), cell('No. of Hours (BOW)', Object.assign({ rows: 2, w: W[3] }, H)),
+          cell('% Weight', Object.assign({ rows: 2, w: W[4] }, H)), cell('No. of Items', Object.assign({ rows: 2, w: W[5] }, H)),
           cell('LOTS (70%)', Object.assign({ span: 2, w: sum(6, 7) }, H)), cell('HOTS (30%)', Object.assign({ span: 4, w: sum(8, 11) }, H)),
           cell('Item Placement', Object.assign({ rows: 2, w: W[12] }, H))] });
         const head2 = new D.TableRow({ tableHeader: true, children: short.map((x, k) => cell(x, Object.assign({ w: W[6 + k] }, H))) });
         const body = TOS.rows.map((r) => new D.TableRow({ cantSplit: true, children: [
-          cell(r.no, { w: W[0] }), cell([para([run(r.code, { bold: true }), run(' — ' + r.desc)])], { left: true, w: W[1] }), cell(r.week, { w: W[2] }), cell(r.days, { w: W[3] }), cell(r.pct, { w: W[4] }),
+          cell(r.no, { w: W[0] }), cell([para([run(r.code, { bold: true }), run(' — ' + r.desc)])].concat(r.least ? [para(run('★ Least learned #' + r.least + ' (ST1 + ST2)', { bold: true, color: 'C62828', size: 16 }))] : []), { left: true, w: W[1] }), cell(r.week, { w: W[2] }), cell(r.days, { w: W[3] }), cell(r.pct, { w: W[4] }),
           cell(r.items, { bold: true, w: W[5] })].concat(r.blooms.map((b, k) => cell(b, { w: W[6 + k] }))).concat([cell(r.placement, { size: 16, w: W[12] })]) }));
         const foot = new D.TableRow({ children: [cell('TOTAL', { span: 3, bold: true, fill: 'F5F7FA', w: sum(0, 2) }), cell(TOS.total.days, { bold: true, fill: 'F5F7FA', w: W[3] }),
           cell('100%', { bold: true, fill: 'F5F7FA', w: W[4] }), cell(TOS.total.items, { bold: true, fill: 'F5F7FA', w: W[5] })]
@@ -377,7 +487,7 @@
         ['tos-subject', 'tos-test'].forEach((id) => document.getElementById(id).addEventListener('change', all));
         document.getElementById('tos-section').addEventListener('change', renderMLL);
         document.getElementById('tos-word').addEventListener('click', saveWord);
-        window.addEventListener('teacher-students-updated', () => { fillSections(); renderMLL(); });
+        window.addEventListener('teacher-students-updated', () => { fillSections(); renderMLL(); if (document.getElementById('tos-test').value === 'te') renderTOS(); });
         all();
       });
     })();

@@ -244,7 +244,7 @@ const Sync = (() => {
       deviceId: (window.SyncMaster && SyncMaster.getDeviceId) ? SyncMaster.getDeviceId() : undefined
     };
     // PT / ibang uri: ipasa ang dagdag na fields (option, status, maxScore...)
-    ['status', 'maxScore', 'option', 'optionLabel'].forEach((k) => { if (scoreData[k] !== undefined) payload[k] = scoreData[k]; });
+    ['status', 'maxScore', 'option', 'optionLabel', 'retake', 'formIds', 'formCode', 'weak', 'source'].forEach((k) => { if (scoreData[k] !== undefined) payload[k] = scoreData[k]; });
 
     try {
       const res = await backendPost({ action: 'saveScore', ...payload });

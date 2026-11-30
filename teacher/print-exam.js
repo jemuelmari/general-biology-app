@@ -74,6 +74,12 @@ window.PrintExam = (function () {
         if (!bank || !Array.isArray(bank.items) || !bank.items.length) {
           throw new Error(file + ' has no questions.');
         }
+        // Term Exam pool: only the 60 the teacher finalized (or the default 60)
+        if (typeof ExamBlueprint !== 'undefined') return await ExamBlueprint.apply(bank, subject + '-' + id, { fresh: true });
+        if (Array.isArray(bank.defaultIds)) {
+          var keep = {}; bank.defaultIds.forEach(function (x) { keep[String(x)] = 1; });
+          bank = Object.assign({}, bank, { items: bank.items.filter(function (q) { return keep[String(q.id)]; }) });
+        }
         return bank;
       } catch (e) { lastErr = e; }
     }
@@ -230,7 +236,7 @@ window.PrintExam = (function () {
       '<p class="pe-title" style="font-size:1.05em;margin-top:2px;">' + esc(model.bank.title || model.assessmentLabel) + '</p>' +
       '<p class="pe-sub">' + esc(subLine(model, v)) + '</p>' +
       '<p class="pe-set">— ' + esc(v.key === 'MASTER' ? 'MASTER COPY' : v.label.toUpperCase()) + ' —</p>' +
-      '<table class="pe-info"><tr><td>Name: ______________________________</td><td>Section: ____________________</td></tr>' +
+      '<table class="pe-info"><tr><td>Name: ' + (v.studentName ? '<b>' + esc(v.studentName) + '</b>' : '______________________________') + '</td><td>Section: ' + (v.section ? '<b>' + esc(v.section) + '</b>' : '____________________') + '</td></tr>' +
       '<tr><td>Date: ____________________</td><td>Score: ________ / ' + v.items.length + '</td></tr></table>' +
       '<div class="pe-dir"><b>Directions:</b> ' + esc(o.directions) + '</div>';
   }
@@ -600,8 +606,37 @@ window.PrintExam = (function () {
     };
   }
 
+  /**
+   * One learner's retake paper (Remediation). Same order/choices every time for
+   * the same learner + retake number, so Paper Answers can check it.
+   * pool: all items of the test; plan: Retake.planRetake(...) result.
+   */
+  function retakeVersion(pool, subject, id, lrn, plan, shuffleOpts) {
+    var byId = {};
+    (pool || []).forEach(function (q) { byId[String(q.id)] = q; });
+    var items = plan.ids.map(function (x) { return byId[String(x)]; }).filter(Boolean).map(toItem);
+    var seed = subject + '-' + id + '#R' + plan.n + '-' + lrn;
+    items = shuffled(items, mulberry32(seedFromString(seed + '#order')));
+    if (shuffleOpts) items = shuffleChoices(items, seed + '#choices');
+    return { key: 'R' + plan.n, label: 'Retake ' + plan.n + ' · Form ' + plan.formCode + (plan.name ? ' · ' + plan.name : ''),
+      studentName: plan.name || '', section: plan.section || '', items: items };
+  }
+
+  /** Retake papers for several learners. versions: [retakeVersion(...)] */
+  function buildRetakeModel(bank, subject, assessmentId, versions, opts) {
+    var meta = ASSESSMENTS[assessmentId] || { label: assessmentId };
+    return {
+      school: schoolInfo(), bank: Object.assign({}, bank, { title: (bank.title || meta.label) + ' — RETAKE' }),
+      subject: subject, subjectName: SUBJECTS[subject] || subject, termLabel: 'Term 2',
+      assessmentId: assessmentId, assessmentLabel: meta.label + ' — Retake',
+      minutes: bank.timeLimit ? Math.round(bank.timeLimit / 60) : 0, versions: versions, opts: opts
+    };
+  }
+
   return {
     PAPERS: PAPERS,
+    retakeVersion: retakeVersion,
+    buildRetakeModel: buildRetakeModel,
     SUBJECTS: SUBJECTS,
     ASSESSMENTS: ASSESSMENTS,
     DIR_WITH_BLANK: DIR_WITH_BLANK,

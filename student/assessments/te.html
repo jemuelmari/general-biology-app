@@ -35,9 +35,11 @@
   <script src="../../config.js?v=2.4.2-4b8c4cb"></script>
   <script src="../../assets/js/app.js?v=2.4.2-4b8c4cb"></script>
   <script src="../../assets/js/store.js?v=2.4.2-4b8c4cb"></script>
+  <script src="../../assets/js/retake.js?v=1.0.0"></script>
   <script src="../../assets/js/transmutation.js?v=2.4.2-4b8c4cb"></script>
   <script src="../../assets/js/security.js?v=2.4.2-4b8c4cb"></script>
   <script src="../../assets/js/sync.js?v=2.4.2-4b8c4cb"></script>
+  <script src="../../assets/js/exam-blueprint.js?v=1.0.0"></script>
   <script src="../../assets/js/quiz-engine.js?v=2.4.2-4b8c4cb"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
@@ -50,7 +52,13 @@
       const file = subject === 'biol2' ? '../../data/biol2-te.json' : '../../data/biol1-te.json';
 
       const res = await fetch(file + '?v=' + encodeURIComponent(CONFIG.VERSION));
-      const data = await res.json();
+      let data = await res.json();
+      // Term Exam pool: only the 60 the teacher finalized (or the default 60)
+      if (window.ExamBlueprint) data = await ExamBlueprint.apply(data, data.assessmentId);
+      else if (Array.isArray(data.defaultIds)) {
+        const keep = new Set(data.defaultIds.map(String));
+        data = Object.assign({}, data, { items: data.items.filter((q) => keep.has(String(q.id))) });
+      }
 
       QuizEngine.init({
         assessmentId: data.assessmentId,
@@ -58,6 +66,7 @@
         type: data.type,
         title: data.title,
         items: data.items,
+        pool: data.pool, defaultIds: data.defaultIds,
         timeLimit: data.timeLimit,
         passingScore: data.passingScore
       });

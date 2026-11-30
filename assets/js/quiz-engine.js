@@ -1,7 +1,13 @@
 /* ============================================================
    quiz-engine.js — Quiz / ST / TE engine with anti-cheat
-   Version: 2.0.0
+   Version: 2.1.0
    ------------------------------------------------------------
+   v2.1.0 (Remediation):
+   - A retake is a PARALLEL FORM from the pool: same items per competency
+     and LOTS/HOTS as the original, new questions on the competencies the
+     learner missed. Saved apart (Store.saveRetake); the first attempt
+     stays for Item Analysis. Grade = CONFIG.RETAKE_SCORE_RULE.
+   - Pools: the first attempt uses the original form (defaultIds).
    v2.0.0:
    - Start screen; the attempt (question order, answers, deadline, tab
      switches) is saved, so a reload RESUMES the same attempt with the
@@ -37,7 +43,8 @@ const QuizEngine = (() => {
     try {
       localStorage.setItem(attemptKey(state.lrn, state.assessmentId), JSON.stringify({
         seed: state.seed, startedAt: state.startTime, deadline: state.deadline,
-        answers: state.answers, currentIndex: state.currentIndex, tabViolations: state.tabViolations
+        answers: state.answers, currentIndex: state.currentIndex, tabViolations: state.tabViolations,
+        retake: state.retake || null
       }));
     } catch (e) { /* storage full: the attempt still works in memory */ }
   }
@@ -62,12 +69,45 @@ const QuizEngine = (() => {
     } catch (e) { /* offline: continue with local data */ }
   }
 
+  /* ---------- Retakes (Remediation, v2.1.0) ---------- */
+  const resultsOf = (att) => ((att && att.breakdown) || []).filter((b) => b && b.id != null)
+    .map((b) => ({ id: String(b.id), comp: b.competency, ok: !!(b.isCorrect || (b.given !== undefined && b.given === b.correct)) }));
+  function effectiveOf(first) {
+    if (!first || typeof Retake === 'undefined') return first;
+    return Retake.effective(first, Store.getRetake(state ? state.lrn : Store.getCurrentUser().lrn, cfg.subject, cfg.assessmentId));
+  }
+  /** The parallel form of the next retake (same TOS, new questions where the learner is weak). */
+  function planRetake(user, first) {
+    let rr = Store.getRetake(user.lrn, cfg.subject, cfg.assessmentId);
+    if (Retake.left(rr) <= 0) rr = Store.saveRetake(user.lrn, cfg.subject, cfg.assessmentId, { extraAllowed: (Number(rr && rr.extraAllowed) || 0) + 1 });
+    const plan = Retake.planRetake({
+      pool: cfg.pool, baseIds: cfg.items.map((q) => String(q.id)), first, rr,
+      lrn: user.lrn, testKey: cfg.assessmentId, resultsOf
+    });
+    return { n: plan.n, ids: plan.ids, formCode: plan.formCode, weak: plan.weak, fresh: plan.fresh };
+  }
+  function useRetakeItems(rt) {
+    const byId = {};
+    cfg.pool.forEach((q) => { byId[String(q.id)] = q; });
+    cfg.baseItems = cfg.items;
+    cfg.items = rt.ids.map((id) => byId[String(id)]).filter(Boolean);
+    cfg.retake = rt;
+  }
+
   /* ---------- Init ---------- */
   async function init(config) {
     const user = Store.getCurrentUser();
     if (!user) { window.location.href = '../../student/login.html'; return; }
 
     cfg = Object.assign({ allowRetake: false }, config);
+    // Pools: the first attempt takes the original form (defaultIds); retakes use the whole pool
+    cfg.pool = Array.isArray(config.pool) && config.pool.length ? config.pool : (config.items || []);
+    if (!config.pool && Array.isArray(config.defaultIds) && config.defaultIds.length && (config.items || []).length > config.defaultIds.length) {
+      const byId = {};
+      config.items.forEach((q) => { byId[String(q.id)] = q; });
+      cfg.items = config.defaultIds.map((id) => byId[String(id)]).filter(Boolean);
+    }
+    cfg.retake = null;
     const typeKey = cfg.type === 'quiz' ? 'quizzes' : cfg.type;
     const body = document.getElementById('quiz-body');
     const saved = readAttempt(user.lrn, cfg.assessmentId);
@@ -85,6 +125,7 @@ const QuizEngine = (() => {
       if (e && e.status === 'in-progress') { renderStartedElsewhere(); return; }
     }
 
+    if (saved && saved.retake && Array.isArray(saved.retake.ids)) useRetakeItems(saved.retake);
     if (saved) {
       if (Date.now() >= saved.deadline) {
         begin(user, saved);
@@ -96,6 +137,11 @@ const QuizEngine = (() => {
       APP.toast('▶️ Your test was resumed. The timer kept running.', 'info', 4000);
       return;
     }
+    // A code after a submitted attempt = a RETAKE (parallel form)
+    const first = currentEntry(user.lrn, cfg.subject, typeKey, cfg.assessmentId);
+    if (unlocked && first && first.score !== null && first.score !== undefined && typeof Retake !== 'undefined' && typeof Store.saveRetake === 'function') {
+      useRetakeItems(planRetake(user, first));
+    }
     renderStart(user, unlocked);
   }
 
@@ -106,7 +152,8 @@ const QuizEngine = (() => {
     body.innerHTML = `
       <div class="card">
         <h2 style="color:var(--color-primary-dark);">${esc(cfg.title)}</h2>
-        <p class="text-muted">${n} items · ${mins} minutes · ${PASS()}% to pass${isRetake ? ' · <strong>Retake</strong>' : ''}</p>
+        <p class="text-muted">${n} items · ${mins} minutes · ${PASS()}% to pass${cfg.retake ? ' · <strong>Retake ' + cfg.retake.n + '</strong>' : isRetake ? ' · <strong>Retake</strong>' : ''}</p>
+        ${cfg.retake ? `<div class="alert alert-warning" style="margin-top:10px;"><strong>🔁 Retake ${cfg.retake.n}</strong> — same number of items per competency as the original test. ${cfg.retake.fresh} question(s) are new, focused on the competencies you missed. <a href="../remediation/index.html?subject=${esc(cfg.subject)}&id=${esc(cfg.assessmentId)}">📚 Remediation Practice</a></div>` : ''}
         <ul style="margin:16px 0 0 18px;line-height:1.7;">
           <li>The timer starts when you press <strong>Start</strong> and keeps running even if you close or reload the page.</li>
           <li>If the page reloads, your answers are kept — just open the test again on this device.</li>
@@ -118,6 +165,7 @@ const QuizEngine = (() => {
     document.getElementById('btn-start').addEventListener('click', () => {
       const now = Date.now();
       const fresh = { seed: user.lrn + '|' + cfg.assessmentId + '|' + now, startedAt: now, deadline: now + cfg.timeLimit * 1000, answers: {}, currentIndex: 0, tabViolations: 0 };
+      if (cfg.retake) fresh.seed += '|R' + cfg.retake.n;
       begin(user, fresh);
       writeAttempt();
       if (!isRetake) markStarted(user, now);
@@ -153,7 +201,8 @@ const QuizEngine = (() => {
       tabViolations: saved.tabViolations || 0,
       tabThreshold: 3,
       passingScore: PASS(),
-      allowRetake: cfg.allowRetake
+      allowRetake: cfg.allowRetake,
+      retake: cfg.retake || null
     };
     setupAntiCheat();
     renderHeader();
@@ -338,7 +387,17 @@ const QuizEngine = (() => {
       startedAt: new Date(state.startTime).toISOString()
     };
 
-    const saved = Store.saveScore(state.lrn, state.subject, typeKey, state.assessmentId, scoreData);
+    let saved, grade = null;
+    if (state.retake) {
+      // A retake never replaces the first attempt: kept with the retakes
+      const rt = state.retake;
+      Object.assign(scoreData, { n: rt.n, retake: rt.n, formIds: rt.ids, formCode: rt.formCode, weak: rt.weak, source: 'online', timestamp: new Date().toISOString() });
+      Store.saveRetake(state.lrn, state.subject, state.assessmentId, { attempt: scoreData });
+      saved = scoreData;
+      grade = effectiveOf(currentEntry(state.lrn, state.subject, typeKey, state.assessmentId));
+    } else {
+      saved = Store.saveScore(state.lrn, state.subject, typeKey, state.assessmentId, scoreData);
+    }
     let pushPromise = Promise.resolve({ ok: false, error: 'Sync module not loaded' });
     if (window.Sync && typeof Sync.pushScoreToBackend === 'function') {
       pushPromise = Sync.pushScoreToBackend(state.lrn, state.subject, typeKey, state.assessmentId, { ...scoreData, timestamp: saved && saved.timestamp })
@@ -357,7 +416,7 @@ const QuizEngine = (() => {
       Store.saveUser(u);
     }
 
-    renderResult({ correct, total, percent, passed, autoSubmitted });
+    renderResult({ correct, total, percent, passed: grade ? grade.percent >= state.passingScore : passed, autoSubmitted, grade });
 
     pushPromise.then((res) => {
       const el = document.getElementById('quiz-sync-status');
@@ -367,7 +426,7 @@ const QuizEngine = (() => {
     });
   }
 
-  function renderResult({ correct, total, percent, passed, autoSubmitted }) {
+  function renderResult({ correct, total, percent, passed, autoSubmitted, grade }) {
     const container = document.getElementById('quiz-body');
     const nav = document.getElementById('quiz-nav');
     const header = document.getElementById('quiz-header');
@@ -385,11 +444,16 @@ const QuizEngine = (() => {
           <div class="stat-card"><div class="stat-value"><span class="pl-indicator pl-${level.key}">${level.level}</span></div><div class="stat-label">Proficiency</div></div>
         </div>
         ${state.tabViolations > 0 ? `<div class="alert alert-warning">⚠️ ${state.tabViolations} tab switch(es) detected during the assessment.</div>` : ''}
-        ${!passed && state.type === 'st' ? `
+        ${grade ? `
+          <div class="alert alert-info" style="text-align:left;">
+            <strong>🔁 Retake ${state.retake.n} saved</strong>
+            <p style="margin-top:8px;font-size:0.9rem;">First attempt: ${grade.firstPercent}% · This retake: ${percent}% · <strong>Score for your grade: ${grade.percent}%</strong> (${grade.gradeRule === 'average' ? 'average of your first attempt and your best retake, never lower than the first' : grade.gradeRule === 'highest' ? 'your best attempt' : 'your latest attempt'}).</p>
+          </div>` : ''}
+        ${!passed ? `
           <div class="alert alert-warning" style="text-align:left;">
-            <strong>📚 Remediation Unlocked</strong>
-            <p style="margin-top:8px;">Your score is below ${state.passingScore}%. A remediation module has been unlocked for the competencies you missed.</p>
-            <a href="../remediation/index.html?subject=${esc(state.subject)}&st=${esc(state.assessmentId)}" class="btn btn-accent mt-md">Go to Remediation →</a>
+            <strong>📚 Remediation Practice</strong>
+            <p style="margin-top:8px;">Your score is below ${state.passingScore}%. Review the competencies you missed and answer the questions you got wrong.</p>
+            <a href="../remediation/index.html?subject=${esc(state.subject)}&id=${esc(state.assessmentId)}" class="btn btn-accent mt-md">Go to Remediation Practice →</a>
           </div>` : ''}
         ${!passed ? `
           <div class="alert alert-info" style="text-align:left;margin-top:16px;">

@@ -105,7 +105,7 @@
     const zeroMissing = $('ecr-zero-missing').checked;
     const A = ids(subject);
     const roster = users(section);
-    const scoresOf = (u) => (Store.getScores(u.lrn) || {})[subject] || {};
+    const scoresOf = (u) => { const m = (Store.getScores(u.lrn) || {})[subject] || {}; return window.Retake ? Retake.gradeView(m) : m; };
     const given = Transmutation.givenAssessments(roster.map(scoresOf));
     const warnings = [];
 

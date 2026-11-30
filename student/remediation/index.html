@@ -3,136 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Remediation Module</title>
+  <title>Remediation Practice</title>
   <link rel="stylesheet" href="../../assets/css/main.css" />
   <link rel="stylesheet" href="../../assets/css/student.css" />
+  <style>
+    .rp-comp { display:flex; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:10px; background:#fff; margin-bottom:8px; border-left:4px solid #ef5350; box-shadow:0 1px 4px rgba(0,0,0,0.05); }
+    .rp-comp.ok { border-left-color:#66bb6a; }
+    .rp-q { background:#fff; border-radius:12px; padding:16px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+    .rp-q h4 { margin:0 0 8px; font-size:0.95rem; line-height:1.5; }
+    .rp-opt { display:block; width:100%; text-align:left; padding:9px 12px; margin:6px 0; border-radius:8px; border:1.5px solid #cfd8dc; background:#f9fafb; cursor:pointer; font-size:0.9rem; }
+    .rp-opt:disabled { cursor:default; }
+    .rp-opt.right { border-color:#2e7d32; background:#e8f5e9; color:#1b5e20; font-weight:700; }
+    .rp-opt.wrong { border-color:#c62828; background:#ffebee; color:#b71c1c; }
+    .rp-tag { font-size:0.72rem; font-weight:700; color:#607d8b; text-transform:uppercase; letter-spacing:0.4px; }
+    .muted { color:#78909c; font-size:0.82rem; }
+  </style>
 </head>
 <body>
 
   <header class="app-header">
     <div class="container flex-between">
       <div>
-        <h1>📚 Remediation Module</h1>
-        <span class="version">v2.6.0</span>
+        <h1>📚 Remediation Practice</h1>
+        <span class="version">v2.7.0</span>
       </div>
       <a href="../dashboard.html" class="btn btn-outline" style="color:#fff;border-color:#fff;font-size:0.85rem;">← Dashboard</a>
     </div>
   </header>
 
-  <main class="container" style="padding-top:24px;padding-bottom:64px;max-width:900px;">
-
-    <div class="card">
-      <h2 style="color:var(--color-warning);">🎯 Targeted Review</h2>
-      <p class="text-muted" id="rem-intro">Loading your remediation plan...</p>
-    </div>
-
-    <div id="rem-content"></div>
-
+  <main class="container" style="padding-top:24px;padding-bottom:64px;max-width:860px;">
+    <div id="rp-root"><p class="muted">⏳ Loading your remediation plan…</p></div>
   </main>
 
-  <footer class="app-footer">
-    <p>Remediation · v2.6.0</p>
-  </footer>
+  <footer class="app-footer"><p>Remediation · v2.7.0</p></footer>
 
-  <script src="../../config.js?v=2.4.2-4b8c4cb"></script>
-  <script src="../../assets/js/app.js?v=2.4.2-4b8c4cb"></script>
-  <script src="../../assets/js/store.js?v=2.4.2-4b8c4cb"></script>
-  <script src="../../assets/js/transmutation.js?v=2.4.2-4b8c4cb"></script>
-  <script src="../../assets/js/security.js?v=2.4.2-4b8c4cb"></script>
-  <script src="../../assets/js/sync.js?v=2.4.2-4b8c4cb"></script>
+  <script src="../../config.js?v=2.7.0"></script>
+  <script src="../../assets/js/app.js?v=2.7.0"></script>
+  <script src="../../assets/js/store.js?v=2.7.0"></script>
+  <script src="../../assets/js/retake.js?v=1.0.0"></script>
+  <script src="../../assets/js/transmutation.js?v=2.7.0"></script>
+  <script src="../../assets/js/security.js?v=2.7.0"></script>
+  <script src="../../assets/js/sync.js?v=2.7.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
+      const root = document.getElementById('rp-root');
+      const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const user = Store.getCurrentUser();
       if (!user) { window.location.href = '../login.html'; return; }
-
       const params = new URLSearchParams(window.location.search);
       const subject = params.get('subject') || 'biol1';
-      const stId = params.get('st') || 'biol1-st1';
+      const aid = params.get('id') || params.get('st') || (subject + '-st1');   // ?st= from older links
+      const bucket = /-quiz/.test(aid) ? 'quizzes' : /-st/.test(aid) ? 'st' : 'te';
+      const LABELS = { quiz1: 'Quiz 1', quiz2: 'Quiz 2', quiz3: 'Quiz 3', st1: 'Summative Test 1', st2: 'Summative Test 2', te: 'Term Exam' };
 
-      const scores = Store.getScores(user.lrn);
-      const stData = scores[subject]?.st?.[stId];
-
-      if (!stData) {
-        document.getElementById('rem-intro').textContent = 'No assessment data found for this remediation.';
-        return;
-      }
-
-      const missed = (stData.breakdown || []).filter((b) => !b.isCorrect);
-      const missedComps = [...new Set(missed.map((m) => m.competency))];
-
-      document.getElementById('rem-intro').textContent = `You scored ${stData.percent}% on ${stId.toUpperCase()}. Focus on the following competencies to improve.`;
-
-      // Competency statements + the week that teaches each one
-      const esc = (v) => String(v === null || v === undefined ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      const compInfo = {};
       try {
-        const cr = await fetch(`../../data/${subject}-competencies.json?v=` + encodeURIComponent(CONFIG.VERSION));
-        const cj = await cr.json();
-        (cj.contentAreas || []).forEach((ca) => (ca.competencies || []).forEach((c) => { compInfo[c.code] = { desc: c.desc, week: String(c.week || '').split(/[^0-9]+/)[0], area: ca.title }; }));
-      } catch (e) { /* show codes only */ }
-      const items = (stData.breakdown || []);
-      const perComp = {};
-      items.forEach((b) => {
-        const k = b.competency || 'General';
-        perComp[k] = perComp[k] || { total: 0, wrong: 0 };
-        perComp[k].total++;
-        if (!b.isCorrect) perComp[k].wrong++;
+        const master = (window.Sync && Sync.ensureSyncMaster) ? await Sync.ensureSyncMaster() : window.SyncMaster;
+        if (master && master.pullFromBackend) await Promise.race([master.pullFromBackend(user.lrn), new Promise((r) => setTimeout(r, 5000))]);
+      } catch (e) { /* offline */ }
+
+      const sc = Store.getScores(user.lrn)[subject] || {};
+      const first = (sc[bucket] || {})[aid];
+      if (!first || first.score == null) { root.innerHTML = '<div class="alert alert-info">Wala ka pang attempt sa test na ito.</div>'; return; }
+      const rr = (sc.retakes || {})[aid] || null;
+      const atts = Retake.attempts(rr);
+      const last = atts.length ? atts[atts.length - 1] : first;
+      const bd = (last.breakdown || []).filter((b) => b && b.id != null);
+      if (!bd.length) { root.innerHTML = '<div class="alert alert-info">Walang naitalang sagot bawat tanong sa attempt na ito. Balikan ang mga aralin ng test na ito.</div>'; return; }
+
+      let bank = null; const info = {};
+      try { bank = await (await fetch(`../../data/${aid}.json?v=` + encodeURIComponent(CONFIG.VERSION))).json(); } catch (e) { /* offline */ }
+      try {
+        const cj = await (await fetch(`../../data/${subject}-competencies.json?v=` + encodeURIComponent(CONFIG.VERSION))).json();
+        (cj.contentAreas || []).forEach((ca) => (ca.competencies || []).forEach((c) => { info[c.code] = { desc: c.desc, week: String(c.week || '').split(/[^0-9]+/)[0] }; }));
+      } catch (e) { /* codes only */ }
+      const byId = {};
+      ((bank && bank.items) || []).concat((bank && bank.archivedItems) || []).forEach((q) => { if (!byId[String(q.id)]) byId[String(q.id)] = q; });
+
+      const res = bd.map((b) => ({ id: String(b.id), comp: b.competency, ok: !!(b.isCorrect || (b.given !== undefined && b.given === b.correct)) }));
+      const weak = Retake.weakCompetencies(res);
+      const weakSet = {}; weak.forEach((w) => { weakSet[w.code] = 1; });
+      const allComps = Retake.competencyResults(res);
+      const missed = bd.filter((b) => !(b.isCorrect || (b.given !== undefined && b.given === b.correct)) && byId[String(b.id)])
+        .sort((a, b) => (weakSet[b.competency] ? 1 : 0) - (weakSet[a.competency] ? 1 : 0));
+      const eff = Retake.effective(first, rr);
+      const short = aid.replace(subject + '-', '');
+
+      const compHtml = allComps.map((c) => {
+        const w = info[c.code] && info[c.code].week;
+        return `<div class="rp-comp${c.weak ? '' : ' ok'}"><div><strong>${esc(c.code)}</strong><div class="muted">${esc((info[c.code] || {}).desc || '')}</div>
+          ${w && c.weak ? `<a class="muted" style="font-weight:700;" href="../${subject}/week${w}/index.html">📖 Balikan ang Week ${w}</a>` : ''}</div>
+          <div style="text-align:right;white-space:nowrap;"><strong style="color:${c.weak ? '#c62828' : '#2e7d32'};">${c.correct}/${c.total}</strong><div class="muted">${c.pct}%</div></div></div>`;
+      }).join('');
+
+      root.innerHTML = `
+        <div class="card" style="margin-bottom:16px;">
+          <h2 style="margin:0 0 6px;color:var(--color-primary-dark);">${esc(LABELS[short] || short)} · ${subject === 'biol2' ? 'General Biology 2' : 'General Biology 1'}</h2>
+          <p class="muted" style="margin:0;">${atts.length ? 'Batay sa Retake ' + atts.length : 'Batay sa una mong attempt'} · Score sa grade: <strong>${eff.percent}%</strong> · Retakes: ${atts.length} / ${Retake.maxRetakes()}</p>
+          <div class="alert alert-info" style="margin-top:12px;font-size:0.88rem;">Sagutin ulit ang mga tanong na namali mo. Hindi ito graded — makikita mo agad ang tamang sagot. Ang <b>retake</b> ay may <b>bagong tanong</b> sa mga competency na naka-pula, kaya intindihin ang aralin, hindi lang ang sagot.</div>
+        </div>
+        <h3 style="color:var(--color-primary-dark);margin:18px 0 10px;">🎯 Mga competency mo</h3>${compHtml}
+        <h3 style="color:var(--color-primary-dark);margin:22px 0 10px;">✍️ Practice — ${missed.length} tanong</h3>
+        <div id="rp-qs"></div><div id="rp-done"></div>`;
+
+      const box = document.getElementById('rp-qs');
+      if (!missed.length) { box.innerHTML = '<div class="alert alert-success">Wala kang maling sagot sa attempt na ito. 🎉</div>'; return; }
+      let answered = 0, right = 0;
+      missed.forEach((b, i) => {
+        const q = byId[String(b.id)];
+        const rng = Retake.rng(user.lrn + '|' + q.id);
+        const opts = q.options.slice();
+        for (let k = opts.length - 1; k > 0; k--) { const j = Math.floor(rng() * (k + 1)); const t = opts[k]; opts[k] = opts[j]; opts[j] = t; }
+        const div = document.createElement('div');
+        div.className = 'rp-q';
+        div.innerHTML = `<div class="rp-tag">${i + 1} · ${esc(q.competency)}${weakSet[q.competency] ? ' · ⚠️ kailangang i-master' : ''}</div><h4>${esc(q.text)}</h4>` +
+          opts.map((o, k) => `<button class="rp-opt" data-k="${k}">${'ABCDEFG'.charAt(k)}. ${esc(o.label)}</button>`).join('') + '<div class="rp-fb muted"></div>';
+        box.appendChild(div);
+        div.querySelectorAll('.rp-opt').forEach((btn) => btn.addEventListener('click', () => {
+          const pick = opts[+btn.dataset.k], ok = !!pick.correct;
+          div.querySelectorAll('.rp-opt').forEach((b2) => { b2.disabled = true; if (opts[+b2.dataset.k].correct) b2.classList.add('right'); });
+          if (!ok) btn.classList.add('wrong');
+          const right0 = opts.find((o) => o.correct);
+          div.querySelector('.rp-fb').innerHTML = ok ? '✅ Tama!' : '❌ Ang tamang sagot: <strong>' + esc(right0 && right0.label) + '</strong>. Basahin ulit ang aralin para maintindihan kung bakit.';
+          answered++; if (ok) right++;
+          if (answered === missed.length) finish();
+        }));
       });
 
-      const content = document.getElementById('rem-content');
-      if (missedComps.length === 0) {
-        content.innerHTML = `<div class="alert alert-success">🎉 No missed competencies found. Great work!</div>`;
-        return;
+      function finish() {
+        const practice = { at: new Date().toISOString(), correct: right, total: missed.length, basedOn: atts.length ? 'R' + atts.length : 'first', comps: weak.map((w) => w.code) };
+        try { Store.saveRetake(user.lrn, subject, aid, { practice }); } catch (e) { /* ignore */ }
+        // send it so the teacher sees it (same path as the rest of the student's record)
+        try { if (window.Sync && Sync.pushProgressToBackend) Sync.pushProgressToBackend(user.lrn, subject).catch(() => {}); } catch (e) { /* offline: synced later */ }
+        document.getElementById('rp-done').innerHTML = `<div class="alert alert-success" style="margin-top:10px;"><strong>✅ Tapos ang practice: ${right} / ${missed.length}</strong>
+          <p style="margin-top:6px;font-size:0.88rem;">Makikita ito ng teacher mo. Kapag handa ka na, humingi ng retake code sa Assessments.</p>
+          <a href="../assessments/index.html?subject=${subject}" class="btn btn-primary" style="margin-top:8px;">← Back to Assessments</a></div>`;
       }
-      const ordered = missedComps.slice().sort((x, y) => (perComp[y]?.wrong / perComp[y]?.total || 0) - (perComp[x]?.wrong / perComp[x]?.total || 0));
-
-      content.innerHTML = `
-        <div class="card">
-          <h3>📋 Competencies to Review</h3>
-          <p class="text-small text-muted">Most-missed first. Open the week, re-read the daily discussions, and redo the activities.</p>
-          <ul style="margin-top:12px;line-height:1.6;">
-            ${ordered.map((code) => {
-              const info = compInfo[code] || {};
-              const pc = perComp[code] || { total: 0, wrong: 0 };
-              const link = info.week ? `../${subject}/week${info.week}/index.html` : `../${subject}/index.html`;
-              return `<li style="margin-bottom:10px;">
-                <strong>${esc(code)}</strong> — ${esc(info.desc || 'See the lesson for this competency')}
-                <br><span class="text-small text-muted">Missed ${pc.wrong} of ${pc.total} item(s)${info.week ? ' · Week ' + esc(info.week) : ''}</span>
-                · <a href="${link}">Review →</a></li>`;
-            }).join('')}
-          </ul>
-        </div>
-        <div class="card">
-          <h3>✅ Next Steps</h3>
-          <ol style="line-height:1.7;">
-            <li>Review each competency above — start with the one you missed most.</li>
-            <li>Redo the day activities for those weeks ("Practice Again" keeps your passing score).</li>
-            <li>When you are ready, request a retake code for ${esc(stId.toUpperCase())} from the Assessments page.</li>
-          </ol>
-          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="../${subject}/index.html" class="btn btn-primary">📖 Review Lessons</a>
-            <a href="../assessments/index.html?subject=${subject}" class="btn btn-outline">📝 Assessments</a>
-            <button id="btn-complete-rem" class="btn btn-accent">✅ Mark Remediation Complete</button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('btn-complete-rem').addEventListener('click', async () => {
-        const btn = document.getElementById('btn-complete-rem');
-        btn.disabled = true;
-        btn.textContent = '⏳ Saving...';
-
-
-        // 3. Update user record in localStorage
-        const updated = Store.getUser(user.lrn) || { ...user };
-        updated.remediationCompleted = true;
-        updated.remediationCompletedAt = new Date().toISOString();
-        updated.remediationUnlocked = false;
-        Store.saveUser(updated);
-        
-        APP.toast('Remediation marked complete! You can now request a retake code.', 'success');
-        setTimeout(() => (window.location.href = '../dashboard.html'), 1500);
-      });
     });
   </script>
 </body>

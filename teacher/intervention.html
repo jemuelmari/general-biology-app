@@ -57,6 +57,7 @@
   <script src="../config.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/app.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/store.js?v=2.4.2-4b8c4cb"></script>
+  <script src="../assets/js/retake.js?v=1.0.0"></script>
   <script src="../assets/js/transmutation.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/teacher-auth.js?v=2.4.2-4b8c4cb"></script>
   <script>
@@ -67,7 +68,7 @@
       users.forEach((u) => {
         let stScores = [];
         ['biol1', 'biol2'].forEach((s) => {
-          const st = Store.getScores(u.lrn)[s]?.st || {};
+          const st = (window.Retake ? Retake.gradeView(Store.getScores(u.lrn)[s] || {}) : (Store.getScores(u.lrn)[s] || {})).st || {};
           Object.values(st).forEach((data) => {
             if (data?.total) stScores.push(data.percent);
           });

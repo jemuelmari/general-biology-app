@@ -135,6 +135,27 @@ var SyncMaster = window.SyncMaster || (() => {
     return win;
   }
 
+  // Retakes (Remediation): union of attempts — same as Code.gs / Retake.merge
+  function mergeRetakeRec_(a, b) {
+    if (!a || typeof a !== 'object') return b || a;
+    if (!b || typeof b !== 'object') return a;
+    const seen = {}, all = [];
+    (a.attempts || []).concat(b.attempts || []).forEach((x) => {
+      if (!x || typeof x !== 'object') return;
+      const tt = Date.parse(x.timestamp || ''); const k = isNaN(tt) ? String(x.timestamp || '') : String(Math.floor(tt / 1000));
+      if (seen[k]) { if (!seen[k].formCode && x.formCode) Object.assign(seen[k], x); return; }
+      seen[k] = Object.assign({}, x); all.push(seen[k]);
+    });
+    const t = (o) => { const v = Date.parse((o && (o.timestamp || o.at)) || ''); return isNaN(v) ? 0 : v; };
+    all.sort((x, y) => t(x) - t(y));
+    all.forEach((x, i) => { x.n = i + 1; });
+    const out = { attempts: all, extraAllowed: Math.max(Number(a.extraAllowed) || 0, Number(b.extraAllowed) || 0) };
+    const p = (t(a.practice) >= t(b.practice) ? a.practice : b.practice) || null;
+    if (p) out.practice = p;
+    out.updatedAt = (a.updatedAt || '') > (b.updatedAt || '') ? a.updatedAt : (b.updatedAt || a.updatedAt || '');
+    return out;
+  }
+
   function mergeScores(existing, incoming) {
     const base = normalizeScores(existing);
     const inc = normalizeScores(incoming);
@@ -145,7 +166,7 @@ var SyncMaster = window.SyncMaster || (() => {
         const items = inc[subj][type] || {};
         Object.keys(items).forEach((id) => {
           if (!items[id]) return;
-          base[subj][type][id] = mergeEntry(base[subj][type][id], items[id]);
+          base[subj][type][id] = type === 'retakes' ? mergeRetakeRec_(base[subj][type][id], items[id]) : mergeEntry(base[subj][type][id], items[id]);
         });
       });
     });

@@ -161,6 +161,10 @@
   <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
   <script src="../config.js?v=2.4.2-4a6e810"></script>
   <script src="../assets/js/teacher-auth.js?v=2.4.2-4a6e810"></script>
+  <script src="../assets/js/app.js?v=2.7.0"></script>
+  <script src="../assets/js/store.js?v=2.7.0"></script>
+  <script src="../assets/js/retake.js?v=1.0.0"></script>
+  <script src="../assets/js/exam-blueprint.js?v=2.0.0"></script>
   <script src="print-exam.js?v=2.4.2-4a6e810"></script>
 
   <script>
@@ -203,8 +207,57 @@
         return bankCache[key];
       }
 
+      /* ---------- Retake papers (from the Remediation page) ---------- */
+      var RT = null;
+      async function loadRetakeJob() {
+        var job = null;
+        try { job = JSON.parse(sessionStorage.getItem('gba_retake_print') || 'null'); } catch (e) { job = null; }
+        if (!job || !job.subject || !job.id || !Array.isArray(job.lrns) || !job.lrns.length) throw new Error('Walang napiling estudyante. Bumalik sa Remediation page.');
+        var aid = job.subject + '-' + job.id;
+        var raw = await (await fetch('../data/' + aid + '.json?v=' + encodeURIComponent(CONFIG.VERSION))).json();
+        var base = await PrintExam.loadBank(job.subject, job.id);
+        var resultsOf = function (att) {
+          return ((att && att.breakdown) || []).filter(function (b) { return b && b.id != null; })
+            .map(function (b) { return { id: String(b.id), comp: b.competency, ok: !!(b.isCorrect || (b.given !== undefined && b.given === b.correct)) }; });
+        };
+        var plans = job.lrns.map(function (lrn) {
+          var u = Store.getUser(lrn) || { lrn: lrn };
+          var sc = (Store.getScores(lrn) || {})[job.subject] || {};
+          var bucket = /^quiz/.test(job.id) ? 'quizzes' : /^st/.test(job.id) ? 'st' : 'te';
+          var plan = Retake.planRetake({
+            pool: raw.items, baseIds: base.items.map(function (q) { return String(q.id); }),
+            first: (sc[bucket] || {})[aid], rr: (sc.retakes || {})[aid] || null, lrn: lrn, testKey: aid, resultsOf: resultsOf
+          });
+          plan.name = (u.lastName || '') + ', ' + (u.firstName || '');
+          plan.section = u.section || '';
+          plan.lrn = lrn;
+          return plan;
+        }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+        RT = { subject: job.subject, id: job.id, base: base, pool: raw.items, plans: plans };
+        ['pe-subject', 'pe-assessment', 'pe-version'].forEach(function (x) { var el = $(x); if (el && el.parentNode) el.parentNode.style.display = 'none'; });
+        var banner = document.createElement('div');
+        banner.className = 'pe-wide';
+        banner.innerHTML = '<div style="background:#fff3e0;border-radius:10px;padding:10px 14px;color:#e65100;font-size:0.88rem;"><b>🔁 Retake papers</b> — ' +
+          (PrintExam.ASSESSMENTS[job.id] ? PrintExam.ASSESSMENTS[job.id].label : job.id) + ' · ' + plans.length +
+          ' estudyante, bawat isa may sariling form (parehong bilang ng items bawat competency; bagong tanong sa mga hindi pa nila na-master). I-encode sa <a href="paper-answers.html?subject=' + job.subject + '&id=' + job.id + '&mode=retake">Paper Answers → Retake</a>.</div>';
+        var form = document.querySelector('.pe-form'); if (form) form.insertBefore(banner, form.firstChild);
+      }
+      function renderRetake() {
+        var opts = readOpts();
+        try { localStorage.setItem('gba_print_shuffle_retake', opts.shuffleChoices ? '1' : '0'); } catch (e) { /* ignore */ }
+        var versions = RT.plans.map(function (p) { return PrintExam.retakeVersion(RT.pool, RT.subject, RT.id, p.lrn, p, opts.shuffleChoices); });
+        var model = PrintExam.buildRetakeModel(RT.base, RT.subject, RT.id, versions, opts);
+        var paper = PrintExam.PAPERS[opts.paper];
+        $('pe-dyn-css').textContent = PrintExam.buildCss(opts) + '.pe-page{width:' + paper.wCss + ';min-height:' + paper.hCss + ';}';
+        $('pe-page-css').textContent = '@page{size:' + paper.css + ';margin:0.6in;}';
+        $('pe-doc').innerHTML = PrintExam.renderHtml(model);
+        current = model;
+        setStatus(RT.plans.length + ' retake paper(s) · ' + RT.plans.map(function (p) { return p.name + ' (R' + p.n + ', ' + p.fresh + ' bago)'; }).join(' · '));
+      }
+
       async function render() {
         var token = ++renderToken;
+        if (RT) return renderRetake();
         var subject = $('pe-subject').value;
         var id = $('pe-assessment').value;
         var doc = $('pe-doc');
@@ -224,8 +277,17 @@
           var n = model.versions[0].items.length;
           var dist = { A: 0, B: 0, C: 0, D: 0 };
           model.versions[0].items.forEach(function (it) { if (it.correctIndex >= 0) dist['ABCD'[it.correctIndex]]++; });
+          // Paper Answers needs to know how the printed copies were made
+          try { localStorage.setItem('gba_print_shuffle_' + subject + '-' + id, opts.shuffleChoices ? '1' : '0'); } catch (e) { /* ignore */ }
+          var bpNote = '';
+          if (id === 'te' && bank.poolSize) {
+            bpNote = bank.blueprint
+              ? ' · ✅ Finalized TE (' + new Date(bank.blueprint.savedAt || bank.blueprint.createdAt).toLocaleDateString() + ')'
+              : ' · ⚠️ HINDI PA NAKA-FINALIZE ang Term Exam — default na 60 items ito. I-Finalize muna sa TOS Generator bago i-print.';
+          }
           setStatus(n + ' items · ' + model.versions.map(function (v) { return v.label; }).join(' + ') +
-            ' · Key spread (' + model.versions[0].label + '): A ' + dist.A + ' · B ' + dist.B + ' · C ' + dist.C + ' · D ' + dist.D);
+            ' · Key spread (' + model.versions[0].label + '): A ' + dist.A + ' · B ' + dist.B + ' · C ' + dist.C + ' · D ' + dist.D + bpNote,
+            !!(id === 'te' && bank.poolSize && !bank.blueprint));
         } catch (err) {
           if (token !== renderToken) return;
           current = null;
@@ -270,7 +332,10 @@
           }
         });
 
-        render();
+        if (/[?&]retake=1/.test(location.search)) {
+          setStatus('⏳ Inihahanda ang retake papers…');
+          loadRetakeJob().then(render).catch(function (e) { setStatus('❌ ' + e.message, true); });
+        } else render();
       });
     })();
   </script>

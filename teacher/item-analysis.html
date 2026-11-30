@@ -235,11 +235,13 @@
   <script src="../config.js?v=2.4.2-4a6e810"></script>
   <script src="../assets/js/app.js?v=2.4.2-4a6e810"></script>
   <script src="../assets/js/store.js?v=2.4.2-4a6e810"></script>
+  <script src="../assets/js/retake.js?v=1.0.0"></script>
   <script src="../assets/js/transmutation.js?v=2.4.2-4a6e810"></script>
   <script src="../assets/js/teacher-auth.js?v=2.4.2-4a6e810"></script>
   <script src="../assets/js/teacher-sync-auto.js?v=2.6.0"></script>
   <script src="../assets/js/vendor/jszip.min.js"></script>
   <script src="../assets/js/xlsx-lite.js?v=2.6.0"></script>
+  <script src="../assets/js/exam-blueprint.js?v=1.0.0"></script>
   <script src="item-analysis-deped.js?v=2.6.0"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -304,6 +306,8 @@
         try {
           const res = await fetch(`../data/${assessmentId}.json?v=${encodeURIComponent(CONFIG.VERSION)}`);
           bank = await res.json();
+          // Term Exam pool: analyze the 60 the class took (finalized or default)
+          if (window.ExamBlueprint) bank = await ExamBlueprint.apply(bank, assessmentId);
         } catch (e) {
           document.getElementById('item-analysis-content').innerHTML =
             `<div class="ia-empty">Could not load assessment bank: ${assessmentId}</div>`;
@@ -340,7 +344,9 @@
         // Per-item stats
         // Current items + revised (archived) items that some students answered.
         const answered = (q) => allBreakdowns.some((b) => b.breakdown.some((x) => x.id === q.id));
-        const pool = (bank.items || []).concat((bank.archivedItems || []).filter(answered));
+        const inBank = new Set((bank.items || []).map((q) => q.id));
+        const pool = (bank.items || []).concat((bank.archivedItems || []).filter(answered))
+          .concat((bank.pool || []).filter((q) => !inBank.has(q.id) && answered(q)));
         let itemStats = pool.map((q) => {
           let correct = 0, takers = 0;
           allBreakdowns.forEach((b) => {

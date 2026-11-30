@@ -1,1447 +1,2466 @@
 {
-  "assessmentId": "biol1-st1",
-  "subject": "biol1",
-  "type": "st",
-  "title": "Summative Test 1 — Cells, Cell Cycle & Transport (Weeks 1–4)",
-  "coverage": "Weeks 1–4",
-  "timeLimit": 1800,
-  "passingScore": 70,
-  "items": [
+ "assessmentId": "biol1-st1",
+ "subject": "biol1",
+ "type": "st",
+ "title": "Summative Test 1 — Cells, Cell Cycle & Transport (Weeks 1–4)",
+ "coverage": "Weeks 1–4",
+ "timeLimit": 1800,
+ "passingScore": 70,
+ "items": [
+  {
+   "id": "st1-02",
+   "competency": "STEM_BIO11/12-Ia-c-1",
+   "bloomLevel": "Remembering",
+   "text": "Which scientist first observed living cells under a microscope?",
+   "options": [
     {
-      "id": "st1-02",
-      "competency": "STEM_BIO11/12-Ia-c-1",
-      "bloomLevel": "Remembering",
-      "text": "Which scientist first observed living cells under a microscope?",
-      "options": [
-        {
-          "key": "b",
-          "label": "Anton van Leeuwenhoek",
-          "correct": true
-        },
-        {
-          "key": "a",
-          "label": "Robert Hooke",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Matthias Schleiden",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Rudolf Virchow",
-          "correct": false
-        }
-      ]
+     "key": "b",
+     "label": "Anton van Leeuwenhoek",
+     "correct": true
     },
     {
-      "id": "st1-r01",
-      "competency": "STEM_BIO11/12-Ia-c-1",
-      "bloomLevel": "Understanding",
-      "text": "Which statement is one of the postulates of the cell theory?",
-      "options": [
-        {
-          "key": "a",
-          "label": "All cells contain a membrane-bound nucleus",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "All cells arise from pre-existing cells",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "All cells contain chlorophyll and a cell wall",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "All cells are the same size and shape",
-          "correct": false
-        }
-      ]
+     "key": "a",
+     "label": "Robert Hooke",
+     "correct": false
     },
     {
-      "id": "st1-03",
-      "competency": "STEM_BIO11/12-Ia-c-2",
-      "bloomLevel": "Remembering",
-      "text": "Which of the following organelles is NOT membrane-bound?",
-      "options": [
-        {
-          "key": "b",
-          "label": "Mitochondrion",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Golgi apparatus",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Lysosome",
-          "correct": false
-        },
-        {
-          "key": "a",
-          "label": "Ribosome",
-          "correct": true
-        }
-      ]
+     "key": "c",
+     "label": "Matthias Schleiden",
+     "correct": false
     },
     {
-      "id": "st1-r02",
-      "competency": "STEM_BIO11/12-Ia-c-2",
-      "bloomLevel": "Remembering",
-      "text": "Which cellular structure contains digestive enzymes for breaking down wastes?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Ribosome",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Nucleolus",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Lysosome",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "Centriole",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-07",
-      "competency": "STEM_BIO11/12-Ia-c-2",
-      "bloomLevel": "Remembering",
-      "text": "Which of the following is the site of ribosome assembly?",
-      "options": [
-        {
-          "key": "b",
-          "label": "Nuclear envelope",
-          "correct": false
-        },
-        {
-          "key": "a",
-          "label": "Nucleolus",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Chromatin",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Cytoplasm",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r03",
-      "competency": "STEM_BIO11/12-Ia-c-2",
-      "bloomLevel": "Understanding",
-      "text": "Which pathway correctly traces a protein made for secretion?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Golgi → ribosome → rough ER → vesicle",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Rough ER → ribosome → vesicle → Golgi",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Ribosome → Golgi → rough ER → vesicle",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Ribosome → rough ER → Golgi → vesicle",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "id": "st1-r04",
-      "competency": "STEM_BIO11/12-Ia-c-2",
-      "bloomLevel": "Analyzing",
-      "text": "Liver cells of a person who drinks alcohol heavily show an increase in one organelle. Which organelle is it most likely to be?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Chloroplast",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Smooth endoplasmic reticulum",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Central vacuole",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Nucleolus",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-08",
-      "competency": "STEM_BIO11/12-Ia-c-3",
-      "bloomLevel": "Remembering",
-      "text": "Which of the following is found in BOTH prokaryotic and eukaryotic cells?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Ribosomes",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Membrane-bound nucleus",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Mitochondria",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Endoplasmic reticulum",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r05",
-      "competency": "STEM_BIO11/12-Ia-c-3",
-      "bloomLevel": "Understanding",
-      "text": "Which organelle helps a plant cell stay firm (turgid)?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Centriole",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Lysosome",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Large central vacuole",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "Peroxisome",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r06",
-      "competency": "STEM_BIO11/12-Ia-c-3",
-      "bloomLevel": "Applying",
-      "text": "Streptomycin blocks 70S ribosomes. Why can it kill bacteria without stopping protein synthesis in human cells?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Human cytoplasmic ribosomes are 80S",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Human cells have no ribosomes at all",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Human ribosomes are inside the nucleus",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Bacteria have no cell membrane",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r07",
-      "competency": "STEM_BIO11/12-Ia-c-4",
-      "bloomLevel": "Remembering",
-      "text": "Which plant tissue transports water and minerals from roots to leaves?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Phloem",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Epidermis",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Xylem",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "Parenchyma",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r08",
-      "competency": "STEM_BIO11/12-Ia-c-4",
-      "bloomLevel": "Understanding",
-      "text": "Which animal tissue connects, supports and protects other tissues?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Epithelial",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Muscle",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Nervous",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Connective",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "id": "st1-r09",
-      "competency": "STEM_BIO11/12-Ia-c-5",
-      "bloomLevel": "Understanding",
-      "text": "Root hairs are cell modifications that mainly:",
-      "options": [
-        {
-          "key": "a",
-          "label": "Help the root cells to divide",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Increase surface area for absorption",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Protect roots from insects",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Store food for the plant",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r10",
-      "competency": "STEM_BIO11/12-Ia-c-5",
-      "bloomLevel": "Analyzing",
-      "text": "A cell has a long flagellum and a midpiece packed with mitochondria. What is its most likely function?",
-      "options": [
-        {
-          "key": "a",
-          "label": "To swim toward and fertilize an egg",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "To absorb nutrients from food",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "To carry oxygen in the blood",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "To transmit signals to muscles",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r11",
-      "competency": "STEM_BIO11/12-Id-f-6",
-      "bloomLevel": "Understanding",
-      "text": "Which checkpoint makes sure DNA replication is complete before mitosis begins?",
-      "options": [
-        {
-          "key": "a",
-          "label": "G1 checkpoint",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "M checkpoint",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "G2 checkpoint",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "S checkpoint",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r12",
-      "competency": "STEM_BIO11/12-Id-f-6",
-      "bloomLevel": "Applying",
-      "text": "A cell's DNA is badly damaged by UV light. What should normally happen at the G1 checkpoint?",
-      "options": [
-        {
-          "key": "a",
-          "label": "The cell divides faster to replace itself",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "The cell skips S phase and goes to M phase",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "The cycle pauses for repair or the cell dies",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "The cell copies the damaged DNA twice",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-16",
-      "competency": "STEM_BIO11/12-Id-f-7",
-      "bloomLevel": "Remembering",
-      "text": "How many daughter cells are produced at the end of meiosis?",
-      "options": [
-        {
-          "key": "a",
-          "label": "2",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "6",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "8",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "4",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "id": "st1-r13",
-      "competency": "STEM_BIO11/12-Id-f-7",
-      "bloomLevel": "Understanding",
-      "text": "What happens to the chromosomes during prophase of mitosis?",
-      "options": [
-        {
-          "key": "a",
-          "label": "They line up at the equator",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "They condense and become visible",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "They separate to opposite poles",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "They uncoil inside new nuclei",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r14",
-      "competency": "STEM_BIO11/12-Id-f-7",
-      "bloomLevel": "Analyzing",
-      "text": "A human cell with 46 chromosomes undergoes meiosis. How many chromosomes will each resulting cell have?",
-      "options": [
-        {
-          "key": "a",
-          "label": "46",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "92",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "12",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "23",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "id": "st1-17",
-      "competency": "STEM_BIO11/12-Id-f-8",
-      "bloomLevel": "Remembering",
-      "text": "Crossing over occurs during which stage of meiosis?",
-      "options": [
-        {
-          "key": "b",
-          "label": "Metaphase I",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Anaphase II",
-          "correct": false
-        },
-        {
-          "key": "a",
-          "label": "Prophase I",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "Telophase II",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r15",
-      "competency": "STEM_BIO11/12-Id-f-9",
-      "bloomLevel": "Understanding",
-      "text": "Which is a real-life application of mitosis?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Formation of sperm cells",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Healing of a skin wound",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Shuffling of parental alleles",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Halving the chromosome number",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r16",
-      "competency": "STEM_BIO11/12-Id-f-10",
-      "bloomLevel": "Applying",
-      "text": "A child is born with three copies of chromosome 21. Which error most likely caused this?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Nondisjunction during meiosis",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Crossing over during mitosis",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "A point mutation in the egg",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Uncontrolled division of skin cells",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r17",
-      "competency": "STEM_BIO11/12-Ig-h-11",
-      "bloomLevel": "Understanding",
-      "text": "Which best describes how phospholipids are arranged in a membrane?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Tails face water; heads face each other",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Heads and tails are mixed at random",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "All molecules lie flat in a single layer",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Heads face water; tails face each other",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "id": "st1-r18",
-      "competency": "STEM_BIO11/12-Ig-h-11",
-      "bloomLevel": "Applying",
-      "text": "A transplanted kidney is attacked because the immune system identifies its cells as 'non-self.' Which membrane components are being recognized?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Glycoproteins and glycolipids",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Cholesterol molecules",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Phospholipid tails",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Cytoskeleton fibers",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r19",
-      "competency": "STEM_BIO11/12-Ig-h-12",
-      "bloomLevel": "Understanding",
-      "text": "Which process requires a carrier protein but NO ATP?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Simple diffusion",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Facilitated diffusion",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Active transport",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Endocytosis",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-25",
-      "competency": "STEM_BIO11/12-Ig-h-13",
-      "bloomLevel": "Understanding",
-      "text": "A cell placed in a hypertonic solution will:",
-      "options": [
-        {
-          "key": "a",
-          "label": "Swell because water enters it",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Shrink because water leaves it",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Stay the same because nothing moves",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Burst because salt enters it",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-26",
-      "competency": "STEM_BIO11/12-Ig-h-13",
-      "bloomLevel": "Remembering",
-      "text": "Which of the following is an example of active transport?",
-      "options": [
-        {
-          "key": "b",
-          "label": "Sodium–potassium pump",
-          "correct": true
-        },
-        {
-          "key": "a",
-          "label": "Oxygen entering a cell",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Water moving by osmosis",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Glucose moving through GLUT",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r20",
-      "competency": "STEM_BIO11/12-Ig-h-13",
-      "bloomLevel": "Analyzing",
-      "text": "Fresh vegetables sprinkled with salt become limp and watery. Which explanation is correct?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Salt enters the cells by active transport",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "The cells gain water and burst",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "The cell walls dissolve in the salt",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Water leaves the cells by osmosis",
-          "correct": true
-        }
-      ]
-    },
-    {
-      "id": "st1-r21",
-      "competency": "STEM_BIO11/12-Ig-h-14",
-      "bloomLevel": "Remembering",
-      "text": "Which process releases materials out of the cell using vesicles?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Exocytosis",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Endocytosis",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Phagocytosis",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Pinocytosis",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-r22",
-      "competency": "STEM_BIO11/12-Ig-h-14",
-      "bloomLevel": "Applying",
-      "text": "Cells take in cholesterol only after LDL particles bind to specific surface proteins. Which process is this?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Simple diffusion",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Exocytosis",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Receptor-mediated endocytosis",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "Osmosis",
-          "correct": false
-        }
-      ]
+     "key": "d",
+     "label": "Rudolf Virchow",
+     "correct": false
     }
-  ],
-  "archivedItems": [
+   ]
+  },
+  {
+   "id": "st1-r01",
+   "competency": "STEM_BIO11/12-Ia-c-1",
+   "bloomLevel": "Understanding",
+   "text": "Which statement is one of the postulates of the cell theory?",
+   "options": [
     {
-      "id": "st1-01",
-      "competency": "STEM_BIO11/12-Ia-c-1",
-      "text": "Which of the following correctly lists the three postulates of the cell theory?",
-      "options": [
-        {
-          "key": "a",
-          "label": "All organisms are made of cells; cells are the basic unit of life; cells come from pre-existing cells",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "All cells have nuclei; all cells divide; all cells contain DNA",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Cells are visible to the naked eye; cells are all the same; cells are immortal",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "All cells photosynthesize; cells contain chlorophyll; cells produce ATP",
-          "correct": false
-        }
-      ]
+     "key": "a",
+     "label": "All cells contain a membrane-bound nucleus",
+     "correct": false
     },
     {
-      "id": "st1-04",
-      "competency": "STEM_BIO11/12-Ia-c-2",
-      "text": "Which organelle is responsible for modifying, sorting, and packaging proteins for secretion?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Smooth ER",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Golgi apparatus",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Lysosome",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Peroxisome",
-          "correct": false
-        }
-      ]
+     "key": "b",
+     "label": "All cells arise from pre-existing cells",
+     "correct": true
     },
     {
-      "id": "st1-05",
-      "competency": "STEM_BIO11/12-Ia-c-2",
-      "text": "Which cellular structure contains digestive enzymes for breaking down waste?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Lysosome",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Ribosome",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Nucleolus",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Vacuole",
-          "correct": false
-        }
-      ]
+     "key": "c",
+     "label": "All cells contain chlorophyll and a cell wall",
+     "correct": false
     },
     {
-      "id": "st1-06",
-      "competency": "STEM_BIO11/12-Ia-c-2",
-      "text": "Which organelle performs detoxification of drugs and poisons?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Rough ER",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Smooth ER",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Golgi apparatus",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Mitochondrion",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-09",
-      "competency": "STEM_BIO11/12-Ia-c-3",
-      "text": "Which statement about prokaryotes is TRUE?",
-      "options": [
-        {
-          "key": "a",
-          "label": "They have a membrane-bound nucleus",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "They lack membrane-bound organelles",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "They have linear chromosomes",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "They are always multicellular",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-10",
-      "competency": "STEM_BIO11/12-Ia-c-4",
-      "text": "Which type of animal tissue connects, supports, and protects other tissues?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Epithelial",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Connective",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Muscle",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Nervous",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-11",
-      "competency": "STEM_BIO11/12-Ia-c-4",
-      "text": "Which plant tissue is responsible for transporting water?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Xylem",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Phloem",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Epidermis",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Parenchyma",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-12",
-      "competency": "STEM_BIO11/12-Ia-c-5",
-      "text": "Root hairs are examples of:",
-      "options": [
-        {
-          "key": "a",
-          "label": "Cell modifications that increase surface area for absorption",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Cell modifications for movement",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Cell modifications for reproduction",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Diseased cells",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-13",
-      "competency": "STEM_BIO11/12-Id-f-6",
-      "text": "Which phase of the cell cycle is characterized by cell growth and preparation for DNA synthesis?",
-      "options": [
-        {
-          "key": "a",
-          "label": "G1 phase",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "S phase",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "G2 phase",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "M phase",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-14",
-      "competency": "STEM_BIO11/12-Id-f-6",
-      "text": "Which checkpoint ensures that DNA replication is complete before mitosis begins?",
-      "options": [
-        {
-          "key": "a",
-          "label": "G1 checkpoint",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "G2 checkpoint",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "M checkpoint",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "S checkpoint",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-15",
-      "competency": "STEM_BIO11/12-Id-f-7",
-      "text": "During which stage of mitosis do sister chromatids separate and move to opposite poles?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Prophase",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Metaphase",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Anaphase",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "Telophase",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-18",
-      "competency": "STEM_BIO11/12-Id-f-8",
-      "text": "What is the result of crossing over?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Identical daughter cells",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "New combinations of alleles on chromosomes",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Doubled chromosome number",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Loss of genetic material",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-19",
-      "competency": "STEM_BIO11/12-Id-f-9",
-      "text": "Which of the following is a real-life application of mitosis?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Wound healing and tissue repair",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Gamete formation",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Genetic diversity",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Reduction division",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-20",
-      "competency": "STEM_BIO11/12-Id-f-10",
-      "text": "Which of the following disorders results from failure of cell cycle control?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Cancer",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Diabetes",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Anemia",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Hemophilia",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-21",
-      "competency": "STEM_BIO11/12-Ig-h-11",
-      "text": "Which component of the plasma membrane is responsible for regulating fluidity?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Cholesterol",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Phospholipids",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Glycoproteins",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Integral proteins",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-22",
-      "competency": "STEM_BIO11/12-Ig-h-12",
-      "text": "Which structure of the plasma membrane enables cell-to-cell recognition?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Glycolipids and glycoproteins",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Cholesterol",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Phospholipid tails",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Cytoskeleton",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-23",
-      "competency": "STEM_BIO11/12-Ig-h-13",
-      "text": "Which process requires a carrier protein but NO energy (ATP)?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Simple diffusion",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Facilitated diffusion",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Active transport",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Endocytosis",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-24",
-      "competency": "STEM_BIO11/12-Ig-h-13",
-      "text": "Movement of water across a semipermeable membrane is called:",
-      "options": [
-        {
-          "key": "a",
-          "label": "Osmosis",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Diffusion",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Active transport",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Phagocytosis",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-27",
-      "competency": "STEM_BIO11/12-Ig-h-14",
-      "text": "Which process brings large particles INTO the cell?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Exocytosis",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Endocytosis",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "Osmosis",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Simple diffusion",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-28",
-      "competency": "STEM_BIO11/12-Ig-h-14",
-      "text": "Which process releases materials OUT of the cell using vesicles?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Endocytosis",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Phagocytosis",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Exocytosis",
-          "correct": true
-        },
-        {
-          "key": "d",
-          "label": "Pinocytosis",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-29",
-      "competency": "STEM_BIO11/12-Ig-h-13",
-      "text": "Which transport mechanism does NOT require the cell to expend energy?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Passive transport",
-          "correct": true
-        },
-        {
-          "key": "b",
-          "label": "Active transport",
-          "correct": false
-        },
-        {
-          "key": "c",
-          "label": "Endocytosis",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Exocytosis",
-          "correct": false
-        }
-      ]
-    },
-    {
-      "id": "st1-30",
-      "competency": "STEM_BIO11/12-Ig-h-11",
-      "text": "Which of the following best describes the arrangement of phospholipids in a membrane?",
-      "options": [
-        {
-          "key": "a",
-          "label": "Hydrophilic tails inward, hydrophobic heads outward",
-          "correct": false
-        },
-        {
-          "key": "b",
-          "label": "Hydrophilic heads outward, hydrophobic tails inward",
-          "correct": true
-        },
-        {
-          "key": "c",
-          "label": "All heads and tails randomly distributed",
-          "correct": false
-        },
-        {
-          "key": "d",
-          "label": "Only hydrophobic tails present",
-          "correct": false
-        }
-      ]
+     "key": "d",
+     "label": "All cells are the same size and shape",
+     "correct": false
     }
-  ]
+   ]
+  },
+  {
+   "id": "st1-03",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Remembering",
+   "text": "Which of the following organelles is NOT membrane-bound?",
+   "options": [
+    {
+     "key": "b",
+     "label": "Mitochondrion",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Golgi apparatus",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Lysosome",
+     "correct": false
+    },
+    {
+     "key": "a",
+     "label": "Ribosome",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "st1-r02",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Remembering",
+   "text": "Which cellular structure contains digestive enzymes for breaking down wastes?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Ribosome",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Nucleolus",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Lysosome",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Centriole",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-07",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Remembering",
+   "text": "Which of the following is the site of ribosome assembly?",
+   "options": [
+    {
+     "key": "b",
+     "label": "Nuclear envelope",
+     "correct": false
+    },
+    {
+     "key": "a",
+     "label": "Nucleolus",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Chromatin",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Cytoplasm",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r03",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Understanding",
+   "text": "Which pathway correctly traces a protein made for secretion?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Golgi → ribosome → rough ER → vesicle",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Rough ER → ribosome → vesicle → Golgi",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Ribosome → Golgi → rough ER → vesicle",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Ribosome → rough ER → Golgi → vesicle",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "st1-r04",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Analyzing",
+   "text": "Liver cells of a person who drinks alcohol heavily show an increase in one organelle. Which organelle is it most likely to be?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Chloroplast",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Smooth endoplasmic reticulum",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Central vacuole",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Nucleolus",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-08",
+   "competency": "STEM_BIO11/12-Ia-c-3",
+   "bloomLevel": "Remembering",
+   "text": "Which of the following is found in BOTH prokaryotic and eukaryotic cells?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Ribosomes",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Membrane-bound nucleus",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Mitochondria",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Endoplasmic reticulum",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r05",
+   "competency": "STEM_BIO11/12-Ia-c-3",
+   "bloomLevel": "Understanding",
+   "text": "Which organelle helps a plant cell stay firm (turgid)?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Centriole",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Lysosome",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Large central vacuole",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Peroxisome",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r06",
+   "competency": "STEM_BIO11/12-Ia-c-3",
+   "bloomLevel": "Applying",
+   "text": "Streptomycin blocks 70S ribosomes. Why can it kill bacteria without stopping protein synthesis in human cells?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Human cytoplasmic ribosomes are 80S",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Human cells have no ribosomes at all",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Human ribosomes are inside the nucleus",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Bacteria have no cell membrane",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r07",
+   "competency": "STEM_BIO11/12-Ia-c-4",
+   "bloomLevel": "Remembering",
+   "text": "Which plant tissue transports water and minerals from roots to leaves?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Phloem",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Epidermis",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Xylem",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Parenchyma",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r08",
+   "competency": "STEM_BIO11/12-Ia-c-4",
+   "bloomLevel": "Understanding",
+   "text": "Which animal tissue connects, supports and protects other tissues?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Epithelial",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Muscle",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Nervous",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Connective",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "st1-r09",
+   "competency": "STEM_BIO11/12-Ia-c-5",
+   "bloomLevel": "Understanding",
+   "text": "Root hairs are cell modifications that mainly:",
+   "options": [
+    {
+     "key": "a",
+     "label": "Help the root cells to divide",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Increase surface area for absorption",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Protect roots from insects",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Store food for the plant",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r10",
+   "competency": "STEM_BIO11/12-Ia-c-5",
+   "bloomLevel": "Analyzing",
+   "text": "A cell has a long flagellum and a midpiece packed with mitochondria. What is its most likely function?",
+   "options": [
+    {
+     "key": "a",
+     "label": "To swim toward and fertilize an egg",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "To absorb nutrients from food",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "To carry oxygen in the blood",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "To transmit signals to muscles",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r11",
+   "competency": "STEM_BIO11/12-Id-f-6",
+   "bloomLevel": "Understanding",
+   "text": "Which checkpoint makes sure DNA replication is complete before mitosis begins?",
+   "options": [
+    {
+     "key": "a",
+     "label": "G1 checkpoint",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "M checkpoint",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "G2 checkpoint",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "S checkpoint",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r12",
+   "competency": "STEM_BIO11/12-Id-f-6",
+   "bloomLevel": "Applying",
+   "text": "A cell's DNA is badly damaged by UV light. What should normally happen at the G1 checkpoint?",
+   "options": [
+    {
+     "key": "a",
+     "label": "The cell divides faster to replace itself",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "The cell skips S phase and goes to M phase",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "The cycle pauses for repair or the cell dies",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "The cell copies the damaged DNA twice",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-16",
+   "competency": "STEM_BIO11/12-Id-f-7",
+   "bloomLevel": "Remembering",
+   "text": "How many daughter cells are produced at the end of meiosis?",
+   "options": [
+    {
+     "key": "a",
+     "label": "2",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "6",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "8",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "4",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "st1-r13",
+   "competency": "STEM_BIO11/12-Id-f-7",
+   "bloomLevel": "Understanding",
+   "text": "What happens to the chromosomes during prophase of mitosis?",
+   "options": [
+    {
+     "key": "a",
+     "label": "They line up at the equator",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "They condense and become visible",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "They separate to opposite poles",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "They uncoil inside new nuclei",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r14",
+   "competency": "STEM_BIO11/12-Id-f-7",
+   "bloomLevel": "Analyzing",
+   "text": "A human cell with 46 chromosomes undergoes meiosis. How many chromosomes will each resulting cell have?",
+   "options": [
+    {
+     "key": "a",
+     "label": "46",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "92",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "12",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "23",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "st1-17",
+   "competency": "STEM_BIO11/12-Id-f-8",
+   "bloomLevel": "Remembering",
+   "text": "Crossing over occurs during which stage of meiosis?",
+   "options": [
+    {
+     "key": "b",
+     "label": "Metaphase I",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Anaphase II",
+     "correct": false
+    },
+    {
+     "key": "a",
+     "label": "Prophase I",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Telophase II",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r15",
+   "competency": "STEM_BIO11/12-Id-f-9",
+   "bloomLevel": "Understanding",
+   "text": "Which is a real-life application of mitosis?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Formation of sperm cells",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Healing of a skin wound",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Shuffling of parental alleles",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Halving the chromosome number",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r16",
+   "competency": "STEM_BIO11/12-Id-f-10",
+   "bloomLevel": "Applying",
+   "text": "A child is born with three copies of chromosome 21. Which error most likely caused this?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Nondisjunction during meiosis",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Crossing over during mitosis",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "A point mutation in the egg",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Uncontrolled division of skin cells",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r17",
+   "competency": "STEM_BIO11/12-Ig-h-11",
+   "bloomLevel": "Understanding",
+   "text": "Which best describes how phospholipids are arranged in a membrane?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Tails face water; heads face each other",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Heads and tails are mixed at random",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "All molecules lie flat in a single layer",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Heads face water; tails face each other",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "st1-r18",
+   "competency": "STEM_BIO11/12-Ig-h-11",
+   "bloomLevel": "Applying",
+   "text": "A transplanted kidney is attacked because the immune system identifies its cells as 'non-self.' Which membrane components are being recognized?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Glycoproteins and glycolipids",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Cholesterol molecules",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Phospholipid tails",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Cytoskeleton fibers",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r19",
+   "competency": "STEM_BIO11/12-Ig-h-12",
+   "bloomLevel": "Understanding",
+   "text": "Which process requires a carrier protein but NO ATP?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Simple diffusion",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Facilitated diffusion",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Active transport",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Endocytosis",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-25",
+   "competency": "STEM_BIO11/12-Ig-h-13",
+   "bloomLevel": "Understanding",
+   "text": "A cell placed in a hypertonic solution will:",
+   "options": [
+    {
+     "key": "a",
+     "label": "Swell because water enters it",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Shrink because water leaves it",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Stay the same because nothing moves",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Burst because salt enters it",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-26",
+   "competency": "STEM_BIO11/12-Ig-h-13",
+   "bloomLevel": "Remembering",
+   "text": "Which of the following is an example of active transport?",
+   "options": [
+    {
+     "key": "b",
+     "label": "Sodium–potassium pump",
+     "correct": true
+    },
+    {
+     "key": "a",
+     "label": "Oxygen entering a cell",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Water moving by osmosis",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Glucose moving through GLUT",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r20",
+   "competency": "STEM_BIO11/12-Ig-h-13",
+   "bloomLevel": "Analyzing",
+   "text": "Fresh vegetables sprinkled with salt become limp and watery. Which explanation is correct?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Salt enters the cells by active transport",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "The cells gain water and burst",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "The cell walls dissolve in the salt",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Water leaves the cells by osmosis",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "st1-r21",
+   "competency": "STEM_BIO11/12-Ig-h-14",
+   "bloomLevel": "Remembering",
+   "text": "Which process releases materials out of the cell using vesicles?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Exocytosis",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Endocytosis",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Phagocytosis",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Pinocytosis",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-r22",
+   "competency": "STEM_BIO11/12-Ig-h-14",
+   "bloomLevel": "Applying",
+   "text": "Cells take in cholesterol only after LDL particles bind to specific surface proteins. Which process is this?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Simple diffusion",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Exocytosis",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Receptor-mediated endocytosis",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Osmosis",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-x01",
+   "competency": "STEM_BIO11/12-Ia-c-1",
+   "bloomLevel": "Remembering",
+   "text": "Who stated \"Omnis cellula e cellula\" (all cells come from cells)?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Rudolf Virchow",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Robert Hooke",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Matthias Schleiden",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Anton van Leeuwenhoek",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x02",
+   "competency": "STEM_BIO11/12-Ia-c-1",
+   "bloomLevel": "Understanding",
+   "text": "Which observation best supports the idea that cells come only from pre-existing cells?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Cells appear in sterile broth on their own",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Cells form from dust in a sealed jar",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Cells are made from nonliving salts",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Cells are seen dividing to form new cells",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x03",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Understanding",
+   "text": "Why is the rough ER called \"rough\"?",
+   "options": [
+    {
+     "key": "a",
+     "label": "It has a thick cell wall around it",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Ribosomes are attached to its surface",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "It contains many dark pigment grains",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "It is folded into tight round balls",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x04",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Understanding",
+   "text": "What is the main role of the Golgi apparatus?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Make ATP by breaking down glucose",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Store the cell's genetic material",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Capture light to make glucose",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Modify, sort and package proteins",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x05",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Applying",
+   "text": "Muscle cells of a marathon runner are examined. Which organelle would you expect in large numbers?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Chloroplasts",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Central vacuoles",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Cell walls",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Mitochondria",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x06",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Analyzing",
+   "text": "A plant cell lacks a working central vacuole. Which problem is most likely?",
+   "options": [
+    {
+     "key": "a",
+     "label": "The cell cannot make any proteins",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "The cell cannot copy its DNA",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "The cell cannot capture light",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "The cell cannot keep its turgor",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x07",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "bloomLevel": "Evaluating",
+   "text": "A student says, \"Plant cells do not need mitochondria because they have chloroplasts.\" Which response is best?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Plant cells need both to make and use energy",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Plant cells use chloroplasts for all ATP needs",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Plant cells have no use for glucose at all",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Plant cells make ATP only in the cell wall",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x08",
+   "competency": "STEM_BIO11/12-Ia-c-3",
+   "bloomLevel": "Understanding",
+   "text": "How do the ribosomes of prokaryotes compare with those of eukaryotes?",
+   "options": [
+    {
+     "key": "a",
+     "label": "They are larger (90S vs 80S)",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "They are absent in prokaryotes",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "They are smaller (70S vs 80S)",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "They are the same in every way",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x09",
+   "competency": "STEM_BIO11/12-Ia-c-3",
+   "bloomLevel": "Understanding",
+   "text": "Which statement correctly compares prokaryotic and eukaryotic cells?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Both have a nucleus and mitochondria",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Only prokaryotes have a cell membrane",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Both have ribosomes and a cell membrane",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Only eukaryotes have ribosomes",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x10",
+   "competency": "STEM_BIO11/12-Ia-c-3",
+   "bloomLevel": "Analyzing",
+   "text": "Why can some antibiotics kill bacteria without harming human cells?",
+   "options": [
+    {
+     "key": "a",
+     "label": "They attack every kind of ribosome equally",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "They destroy the nucleus of every cell",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "They make human cells grow much faster",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "They target parts found only in bacteria",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x11",
+   "competency": "STEM_BIO11/12-Ia-c-4",
+   "bloomLevel": "Remembering",
+   "text": "Which plant tissue carries water from roots to leaves?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Phloem",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Epidermis",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Mesophyll",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Xylem",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x12",
+   "competency": "STEM_BIO11/12-Ia-c-4",
+   "bloomLevel": "Remembering",
+   "text": "Which animal tissue sends electrical signals through the body?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Epithelial tissue",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Connective tissue",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Nervous tissue",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Muscle tissue",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x13",
+   "competency": "STEM_BIO11/12-Ia-c-5",
+   "bloomLevel": "Remembering",
+   "text": "Which structure helps sperm cells swim?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Microvilli",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Flagellum",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Cell wall",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Root hair",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x14",
+   "competency": "STEM_BIO11/12-Ia-c-5",
+   "bloomLevel": "Understanding",
+   "text": "Cilia in the windpipe help the body by",
+   "options": [
+    {
+     "key": "a",
+     "label": "moving mucus and trapped dust out",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "absorbing oxygen into the blood",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "digesting the inhaled germs",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "producing hormones for breathing",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x15",
+   "competency": "STEM_BIO11/12-Ia-c-5",
+   "bloomLevel": "Understanding",
+   "text": "Root hair cells are long and thin because this",
+   "options": [
+    {
+     "key": "a",
+     "label": "stores more starch for the whole plant",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "makes photosynthesis in roots faster",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "increases the area for water uptake",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "protects the root from soil insects",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x16",
+   "competency": "STEM_BIO11/12-Id-f-6",
+   "bloomLevel": "Remembering",
+   "text": "A cell that stops dividing and leaves the cycle enters",
+   "options": [
+    {
+     "key": "a",
+     "label": "G0",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "G2",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "S",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "M",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x17",
+   "competency": "STEM_BIO11/12-Id-f-6",
+   "bloomLevel": "Understanding",
+   "text": "What is checked at the G2 checkpoint?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Whether the cell has a cell wall",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Whether the cell has chloroplasts",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Whether DNA was copied correctly",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Whether the cell has enough lipids",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x18",
+   "competency": "STEM_BIO11/12-Id-f-6",
+   "bloomLevel": "Understanding",
+   "text": "Why is interphase described as a busy stage, not a resting stage?",
+   "options": [
+    {
+     "key": "a",
+     "label": "The cell grows and copies its DNA",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "The cell divides its nucleus twice",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "The cell breaks down all proteins",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "The cell stops using any energy",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x19",
+   "competency": "STEM_BIO11/12-Id-f-7",
+   "bloomLevel": "Analyzing",
+   "text": "A cell (2n = 6) shows 3 pairs of chromosomes lined up as pairs at the equator. Which stage is this?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Metaphase of mitosis",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Metaphase I of meiosis",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Anaphase II of meiosis",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Telophase of mitosis",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x20",
+   "competency": "STEM_BIO11/12-Id-f-8",
+   "bloomLevel": "Understanding",
+   "text": "Crossing over increases genetic variation because it",
+   "options": [
+    {
+     "key": "a",
+     "label": "copies the very same DNA into each gamete",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "joins two gametes during fertilization",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "removes all of the mutations from the DNA",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "swaps segments between homologous chromosomes",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x21",
+   "competency": "STEM_BIO11/12-Id-f-8",
+   "bloomLevel": "Analyzing",
+   "text": "What is the result if crossing over occurs between two linked genes?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Every gamete becomes exactly identical",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "The chromosome number doubles at once",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "The genes on it are destroyed",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "New allele combinations appear in gametes",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x22",
+   "competency": "STEM_BIO11/12-Id-f-8",
+   "bloomLevel": "Evaluating",
+   "text": "A student says crossing over happens in mitosis to repair skin. Which is the best correction?",
+   "options": [
+    {
+     "key": "a",
+     "label": "It happens only in bacteria to make toxins",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "It happens in meiosis to make varied gametes",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "It happens after fertilization in the zygote",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "It happens only in plants during flowering",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x23",
+   "competency": "STEM_BIO11/12-Id-f-9",
+   "bloomLevel": "Understanding",
+   "text": "Meiosis is necessary for sexual reproduction because it",
+   "options": [
+    {
+     "key": "a",
+     "label": "doubles the chromosome number in each gamete",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "keeps chromosome number constant across generations",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "makes cells identical to the parent cell",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "repairs damaged skin and bone tissues",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x24",
+   "competency": "STEM_BIO11/12-Id-f-9",
+   "bloomLevel": "Evaluating",
+   "text": "A farmer wants new varieties with varied traits. Which method fits best?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Planting stem cuttings only",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Grafting branches from one tree",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Sexual reproduction with seeds",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Growing clones from tissue culture",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x25",
+   "competency": "STEM_BIO11/12-Id-f-9",
+   "bloomLevel": "Analyzing",
+   "text": "Skin heals after a small cut. Which statement explains this best?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Skin cells undergo meiosis to make new tissue",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "New skin forms from gametes in the wound",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Skin heals because DNA stops being copied",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Skin cells divide by mitosis to replace cells",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x26",
+   "competency": "STEM_BIO11/12-Id-f-10",
+   "bloomLevel": "Remembering",
+   "text": "Down syndrome is caused by an extra copy of chromosome",
+   "options": [
+    {
+     "key": "a",
+     "label": "13",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "18",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "X",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "21",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x27",
+   "competency": "STEM_BIO11/12-Id-f-10",
+   "bloomLevel": "Understanding",
+   "text": "Nondisjunction during meiosis can lead to",
+   "options": [
+    {
+     "key": "a",
+     "label": "gametes with exactly the normal number",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "gametes with extra or missing chromosomes",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "cells that will never divide again",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "cells that contain no DNA at all",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x28",
+   "competency": "STEM_BIO11/12-Id-f-10",
+   "bloomLevel": "Applying",
+   "text": "A person has 45 chromosomes with only one X. Which condition is this?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Down syndrome",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Klinefelter syndrome",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Edwards syndrome",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Turner syndrome",
+     "correct": true
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x29",
+   "competency": "STEM_BIO11/12-Ig-h-11",
+   "bloomLevel": "Remembering",
+   "text": "The basic framework of the cell membrane is a",
+   "options": [
+    {
+     "key": "a",
+     "label": "cellulose fiber layer",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "phospholipid bilayer",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "protein crystal",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "starch sheet",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x30",
+   "competency": "STEM_BIO11/12-Ig-h-12",
+   "bloomLevel": "Understanding",
+   "text": "Glycoproteins on the cell surface are important for",
+   "options": [
+    {
+     "key": "a",
+     "label": "digesting food inside the cell",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "making the cell wall thicker",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "cell recognition and signaling",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "copying DNA in the nucleus",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x31",
+   "competency": "STEM_BIO11/12-Ig-h-12",
+   "bloomLevel": "Applying",
+   "text": "A molecule is small and nonpolar. How will it most likely cross the membrane?",
+   "options": [
+    {
+     "key": "a",
+     "label": "By diffusing through the lipid bilayer",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "By using a channel made only for ions",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "By active transport using ATP only",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "By exocytosis inside vesicles",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x32",
+   "competency": "STEM_BIO11/12-Ig-h-12",
+   "bloomLevel": "Analyzing",
+   "text": "Why can water-soluble ions not pass easily through the lipid bilayer?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Hydrophobic tails repel charged particles",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "The phosphate heads are much too large",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "The membrane has no proteins at all",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "The ions are bigger than any protein",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x33",
+   "competency": "STEM_BIO11/12-Ig-h-13",
+   "bloomLevel": "Applying",
+   "text": "A plant cell is placed in a concentrated salt solution. What happens?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Water enters and the cell bursts open",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Water leaves and the cell plasmolyzes",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Nothing moves across the membrane",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Salt is pumped out of the cell",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  },
+  {
+   "id": "st1-x34",
+   "competency": "STEM_BIO11/12-Ig-h-14",
+   "bloomLevel": "Remembering",
+   "text": "The process by which a cell takes in large particles by engulfing them is",
+   "options": [
+    {
+     "key": "a",
+     "label": "endocytosis",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "exocytosis",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "osmosis",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "diffusion",
+     "correct": false
+    }
+   ],
+   "pool": "retake"
+  }
+ ],
+ "archivedItems": [
+  {
+   "id": "st1-01",
+   "competency": "STEM_BIO11/12-Ia-c-1",
+   "text": "Which of the following correctly lists the three postulates of the cell theory?",
+   "options": [
+    {
+     "key": "a",
+     "label": "All organisms are made of cells; cells are the basic unit of life; cells come from pre-existing cells",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "All cells have nuclei; all cells divide; all cells contain DNA",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Cells are visible to the naked eye; cells are all the same; cells are immortal",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "All cells photosynthesize; cells contain chlorophyll; cells produce ATP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-04",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "text": "Which organelle is responsible for modifying, sorting, and packaging proteins for secretion?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Smooth ER",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Golgi apparatus",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Lysosome",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Peroxisome",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-05",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "text": "Which cellular structure contains digestive enzymes for breaking down waste?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Lysosome",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Ribosome",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Nucleolus",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Vacuole",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-06",
+   "competency": "STEM_BIO11/12-Ia-c-2",
+   "text": "Which organelle performs detoxification of drugs and poisons?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Rough ER",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Smooth ER",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Golgi apparatus",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Mitochondrion",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-09",
+   "competency": "STEM_BIO11/12-Ia-c-3",
+   "text": "Which statement about prokaryotes is TRUE?",
+   "options": [
+    {
+     "key": "a",
+     "label": "They have a membrane-bound nucleus",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "They lack membrane-bound organelles",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "They have linear chromosomes",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "They are always multicellular",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-10",
+   "competency": "STEM_BIO11/12-Ia-c-4",
+   "text": "Which type of animal tissue connects, supports, and protects other tissues?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Epithelial",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Connective",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Muscle",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Nervous",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-11",
+   "competency": "STEM_BIO11/12-Ia-c-4",
+   "text": "Which plant tissue is responsible for transporting water?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Xylem",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Phloem",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Epidermis",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Parenchyma",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-12",
+   "competency": "STEM_BIO11/12-Ia-c-5",
+   "text": "Root hairs are examples of:",
+   "options": [
+    {
+     "key": "a",
+     "label": "Cell modifications that increase surface area for absorption",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Cell modifications for movement",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Cell modifications for reproduction",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Diseased cells",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-13",
+   "competency": "STEM_BIO11/12-Id-f-6",
+   "text": "Which phase of the cell cycle is characterized by cell growth and preparation for DNA synthesis?",
+   "options": [
+    {
+     "key": "a",
+     "label": "G1 phase",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "S phase",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "G2 phase",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "M phase",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-14",
+   "competency": "STEM_BIO11/12-Id-f-6",
+   "text": "Which checkpoint ensures that DNA replication is complete before mitosis begins?",
+   "options": [
+    {
+     "key": "a",
+     "label": "G1 checkpoint",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "G2 checkpoint",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "M checkpoint",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "S checkpoint",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-15",
+   "competency": "STEM_BIO11/12-Id-f-7",
+   "text": "During which stage of mitosis do sister chromatids separate and move to opposite poles?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Prophase",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Metaphase",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Anaphase",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Telophase",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-18",
+   "competency": "STEM_BIO11/12-Id-f-8",
+   "text": "What is the result of crossing over?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Identical daughter cells",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "New combinations of alleles on chromosomes",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Doubled chromosome number",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Loss of genetic material",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-19",
+   "competency": "STEM_BIO11/12-Id-f-9",
+   "text": "Which of the following is a real-life application of mitosis?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Wound healing and tissue repair",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Gamete formation",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Genetic diversity",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Reduction division",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-20",
+   "competency": "STEM_BIO11/12-Id-f-10",
+   "text": "Which of the following disorders results from failure of cell cycle control?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Cancer",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Diabetes",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Anemia",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Hemophilia",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-21",
+   "competency": "STEM_BIO11/12-Ig-h-11",
+   "text": "Which component of the plasma membrane is responsible for regulating fluidity?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Cholesterol",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Phospholipids",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Glycoproteins",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Integral proteins",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-22",
+   "competency": "STEM_BIO11/12-Ig-h-12",
+   "text": "Which structure of the plasma membrane enables cell-to-cell recognition?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Glycolipids and glycoproteins",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Cholesterol",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Phospholipid tails",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Cytoskeleton",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-23",
+   "competency": "STEM_BIO11/12-Ig-h-13",
+   "text": "Which process requires a carrier protein but NO energy (ATP)?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Simple diffusion",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Facilitated diffusion",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Active transport",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Endocytosis",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-24",
+   "competency": "STEM_BIO11/12-Ig-h-13",
+   "text": "Movement of water across a semipermeable membrane is called:",
+   "options": [
+    {
+     "key": "a",
+     "label": "Osmosis",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Diffusion",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Active transport",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Phagocytosis",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-27",
+   "competency": "STEM_BIO11/12-Ig-h-14",
+   "text": "Which process brings large particles INTO the cell?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Exocytosis",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Endocytosis",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "Osmosis",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Simple diffusion",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-28",
+   "competency": "STEM_BIO11/12-Ig-h-14",
+   "text": "Which process releases materials OUT of the cell using vesicles?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Endocytosis",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Phagocytosis",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Exocytosis",
+     "correct": true
+    },
+    {
+     "key": "d",
+     "label": "Pinocytosis",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-29",
+   "competency": "STEM_BIO11/12-Ig-h-13",
+   "text": "Which transport mechanism does NOT require the cell to expend energy?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Passive transport",
+     "correct": true
+    },
+    {
+     "key": "b",
+     "label": "Active transport",
+     "correct": false
+    },
+    {
+     "key": "c",
+     "label": "Endocytosis",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Exocytosis",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "st1-30",
+   "competency": "STEM_BIO11/12-Ig-h-11",
+   "text": "Which of the following best describes the arrangement of phospholipids in a membrane?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Hydrophilic tails inward, hydrophobic heads outward",
+     "correct": false
+    },
+    {
+     "key": "b",
+     "label": "Hydrophilic heads outward, hydrophobic tails inward",
+     "correct": true
+    },
+    {
+     "key": "c",
+     "label": "All heads and tails randomly distributed",
+     "correct": false
+    },
+    {
+     "key": "d",
+     "label": "Only hydrophobic tails present",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "defaultIds": [
+  "st1-02",
+  "st1-r01",
+  "st1-03",
+  "st1-r04",
+  "st1-08",
+  "st1-r06",
+  "st1-r07",
+  "st1-r08",
+  "st1-r09",
+  "st1-r10",
+  "st1-r11",
+  "st1-r12",
+  "st1-16",
+  "st1-r13",
+  "st1-17",
+  "st1-r15",
+  "st1-r16",
+  "st1-r17",
+  "st1-r19",
+  "st1-25",
+  "st1-26",
+  "st1-r21",
+  "st1-x05",
+  "st1-x06",
+  "st1-x07",
+  "st1-x10",
+  "st1-x20",
+  "st1-x23",
+  "st1-x26",
+  "st1-x30"
+ ],
+ "poolNote": "Original form = defaultIds (items per competency from Budget of Work hours, 70% LOTS / 30% HOTS). Other items are for retakes (Remediation): same TOS, new questions on the competencies a learner missed."
 }

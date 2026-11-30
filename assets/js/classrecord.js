@@ -49,7 +49,7 @@
 
   function getStudentsData() {
     const users = Store.getAllUsers();
-    const all = users.map((u) => ({ u, s: Store.getScores(u.lrn)[currentSubject] || {} }));
+    const all = users.map((u) => ({ u, s: (window.Retake ? Retake.gradeView(Store.getScores(u.lrn)[currentSubject] || {}) : (Store.getScores(u.lrn)[currentSubject] || {})) }));
     // Assessments counted = those already given to this group (section filter applied)
     const pool = currentSection ? all.filter((x) => x.u.section === currentSection) : all;
     const given = Transmutation.givenAssessments(pool.map((x) => x.s));
@@ -431,7 +431,7 @@
       const MARK = ' <span title="Manual / offline score" style="color:#e65100;">✎</span>';
       const scoreCell = (v, man) => v === '—' ? '<td class="empty-cell">—</td>' : `<td class="grade-cell">${v}${man ? MARK : ''}</td>`;
 
-      const scores = Store.getScores(s.user.lrn)[currentSubject] || {};
+      const scores = window.Retake ? Retake.gradeView(Store.getScores(s.user.lrn)[currentSubject] || {}) : (Store.getScores(s.user.lrn)[currentSubject] || {});
       const quizIds = ['quiz1', 'quiz2', 'quiz3'].map((id) => scores.quizzes?.[`${currentSubject}-${id}`]);
 
       const colQuiz = (q) => {

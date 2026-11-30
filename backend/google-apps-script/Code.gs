@@ -2,9 +2,20 @@
  * ============================================================
  * Google Apps Script Backend — General Biology App
  * File: Code.gs
- * Version: 5.1.0  (Security + integrity: no default teacher secret, name protection,
- *                   lasting removals, score recomputed from item results)
+ * Version: 5.3.0  (Remediation: retakes kept apart from the first attempt)
  * ============================================================
+ *
+ * ANO ANG BINAGO SA v5.3.0
+ *   - Retakes: scores[subject].retakes[assessmentId] = { attempts:[...] }. Hindi na
+ *     pinapalitan ng retake ang unang attempt (para sa Item Analysis). saveScore na may
+ *     `retake` ay napupunta rito; bawat attempt ay vine-verify.
+ *   - Records sheet: ang retake ay may type na "<type>-retake<n>".
+ *   - Kapag sobrang laki ng data, ang breakdown ng retakes ang unang tinatanggal.
+ *
+ * ANO ANG BINAGO SA v5.2.0
+ *  1. Finalize TE: ang 60 tanong ng Term Exam na pinili ng teacher mula sa pool (ang Top 5 least
+ *     learned sa ST1 + ST2 ay may +3 items). Sheet: ExamBlueprints. getExamBlueprint ay para sa lahat;
+ *     save/clear ay teacher lang.
  *
  * ANO ANG BINAGO SA v5.1.0
  *  1. SEGURIDAD: wala nang default na TEACHER_SECRET ('DEPED-TEACHER-SECRET-2026' ay nakasulat sa
@@ -35,7 +46,7 @@
  * ============================================================
  */
 
-const VERSION = '5.1.0';
+const VERSION = '5.3.0';
 const PASSING_PERCENT = 70;
 // SHA-256 ng kasalukuyang teacher password (pareho ng config.js TEACHER_PASSWORD_HASH).
 // Ang Script Property TEACHER_TOKEN_HASH (gawa ng SET_TEACHER_PASSWORD) ang mas inuuna.
@@ -348,6 +359,28 @@ function mergeEntry_(ext, inc) {
   return ext;
 }
 
+/* Retakes (v5.3.0, Remediation): scores[subject].retakes[assessmentId] = { attempts:[...] }.
+   The main entry stays the FIRST attempt. Same merge as assets/js/retake.js. */
+function mergeRetakeRec_(a, b) {
+    if (!a || typeof a !== 'object') return b || a;
+    if (!b || typeof b !== 'object') return a;
+    const seen = {}, all = [];
+    (a.attempts || []).concat(b.attempts || []).forEach((x) => {
+      if (!x || typeof x !== 'object') return;
+      const tt = Date.parse(x.timestamp || ''); const k = isNaN(tt) ? String(x.timestamp || '') : String(Math.floor(tt / 1000));
+      if (seen[k]) { if (!seen[k].formCode && x.formCode) Object.assign(seen[k], x); return; }
+      seen[k] = Object.assign({}, x); all.push(seen[k]);
+    });
+    const t = (o) => { const v = Date.parse((o && (o.timestamp || o.at)) || ''); return isNaN(v) ? 0 : v; };
+    all.sort((x, y) => t(x) - t(y));
+    all.forEach((x, i) => { x.n = i + 1; });
+    const out = { attempts: all, extraAllowed: Math.max(Number(a.extraAllowed) || 0, Number(b.extraAllowed) || 0) };
+    const p = (t(a.practice) >= t(b.practice) ? a.practice : b.practice) || null;
+    if (p) out.practice = p;
+    out.updatedAt = (a.updatedAt || '') > (b.updatedAt || '') ? a.updatedAt : (b.updatedAt || a.updatedAt || '');
+    return out;
+  }
+
 function mergeScores(existing, incoming) {
   const base = normalizeScores_(existing);
   const inc = normalizeScores_(incoming);
@@ -358,7 +391,7 @@ function mergeScores(existing, incoming) {
       const items = inc[subj][type] || {};
       Object.keys(items).forEach((id) => {
         if (!items[id]) return;
-        base[subj][type][id] = mergeEntry_(base[subj][type][id], items[id]);
+        base[subj][type][id] = type === 'retakes' ? mergeRetakeRec_(base[subj][type][id], items[id]) : mergeEntry_(base[subj][type][id], items[id]);
       });
     });
   });
@@ -445,6 +478,10 @@ function verifyScores_(scores) {
   if (!scores || typeof scores !== 'object') return scores;
   const out = normalizeScores_(scores);
   Object.keys(out).forEach((subj) => {
+    const rt = out[subj] && out[subj].retakes;
+    if (rt && typeof rt === 'object') Object.keys(rt).forEach((id) => {
+      if (rt[id] && Array.isArray(rt[id].attempts)) rt[id] = Object.assign({}, rt[id], { attempts: rt[id].attempts.map(verifyEntry_) });
+    });
     ['quizzes', 'st', 'te'].forEach((t) => {
       const m = out[subj] && out[subj][t];
       if (!m || typeof m !== 'object') return;
@@ -458,6 +495,16 @@ function verifyScores_(scores) {
 function safeJson_(obj, label, lrn) {
   let s = JSON.stringify(obj);
   if (s.length <= 45000) return s;
+  // 1st: drop the breakdown of RETAKE attempts only (the first attempt keeps its items)
+  try {
+    const lite = JSON.parse(s);
+    Object.keys(lite || {}).forEach((subj) => {
+      const rt = lite[subj] && lite[subj].retakes;
+      if (rt) Object.keys(rt).forEach((id) => (rt[id].attempts || []).forEach((a) => { if (a) delete a.breakdown; }));
+    });
+    s = JSON.stringify(lite);
+    if (s.length <= 45000) { logEvent('WARN_OVERSIZE', lrn, label + ' retake items stripped, len=' + s.length); return s; }
+  } catch (e) { /* fall through */ }
   s = JSON.stringify(stripHeavyFields(obj));
   logEvent('WARN_OVERSIZE', lrn, label + ' stripped, len=' + s.length);
   if (s.length > 49000) throw new Error('ERR_TOO_LARGE: ' + label + ' exceeds cell limit');
@@ -597,6 +644,9 @@ function route_(action, body) {
     case 'overrideScoresBatch':        return withLock_(() => handleOverrideScoresBatch(body));
     case 'updateStudentInfo':          return withLock_(() => handleUpdateStudentInfo(body));
     case 'issueRetakeCode':            return withLock_(() => handleIssueRetakeCode(body));
+    case 'getExamBlueprint':           return handleGetExamBlueprint(body);
+    case 'saveExamBlueprint':          return withLock_(() => handleSaveExamBlueprint(body));
+    case 'clearExamBlueprint':         return withLock_(() => handleClearExamBlueprint(body));
     case 'registerSyncCode':           return withLock_(() => handleRegisterSyncCode(body));
     case 'resolveSyncCode':            return handleResolveSyncCode(body, false);
     case 'consumeSyncCode':            return withLock_(() => handleResolveSyncCode(body, true));
@@ -687,14 +737,22 @@ function handleSaveScore(body) {
   const ts = body.timestamp || new Date().toISOString();
   const entry = (type === 'quizzes' || type === 'st' || type === 'te') ? verifyEntry_(buildEntry_(body, ts)) : buildEntry_(body, ts);
 
-  const scores = {}; scores[subject] = {}; scores[subject][type] = {}; scores[subject][type][assessmentId] = entry;
+  const scores = {}; scores[subject] = {};
+  const retakeNo = Number(body.retake) || 0;
+  if (retakeNo > 0 && (type === 'quizzes' || type === 'st' || type === 'te')) {
+    // A retake never replaces the first attempt (Remediation v5.3.0)
+    entry.n = retakeNo; entry.retake = retakeNo;
+    scores[subject].retakes = {}; scores[subject].retakes[assessmentId] = { attempts: [entry], updatedAt: ts };
+  } else {
+    scores[subject][type] = {}; scores[subject][type][assessmentId] = entry;
+  }
   upsertMaster_(lrn, { student: body.student, scores: scores, deviceId: body.deviceId, integrityHash: body.integrityHash });
 
   const sheet = getSheet_(SHEET_NAME_RECORDS);
   if (recordExists_(sheet, lrn, assessmentId, ts)) {
     return { ok: true, message: 'Score saved', lrn, assessmentId, duplicate: true };
   }
-  appendRecord_(sheet, lrn, body.student, subject, type, assessmentId, entry, { breakdown: entry.breakdown || [] });
+  appendRecord_(sheet, lrn, body.student, subject, retakeNo > 0 ? type + '-retake' + retakeNo : type, assessmentId, entry, { breakdown: entry.breakdown || [] });
   logEvent('saveScore', lrn, assessmentId + ' ' + (entry.score === null ? '-' : entry.score) + '/' + (entry.total === null ? '-' : entry.total));
   return { ok: true, message: 'Score saved', lrn, assessmentId };
 }
@@ -708,7 +766,7 @@ function buildEntry_(body, ts) {
     timestamp: ts,
     breakdown: Array.isArray(body.breakdown) ? body.breakdown : []
   };
-  ['autoSubmitted', 'tabViolations', 'durationSec', 'status', 'maxScore', 'option', 'optionLabel'].forEach((k) => {
+  ['autoSubmitted', 'tabViolations', 'durationSec', 'status', 'maxScore', 'option', 'optionLabel', 'formIds', 'formCode', 'weak', 'source'].forEach((k) => {
     if (body[k] !== undefined && body[k] !== null) entry[k] = body[k];
   });
   if (body.extra && typeof body.extra === 'object') {
@@ -937,6 +995,12 @@ function handleGetAllStudentsAggregated(body) {
         passed: String(r.Passed).toUpperCase() === 'TRUE', timestamp: ts,
         breakdown: Array.isArray(pl.breakdown) ? pl.breakdown : []
       };
+      if (/RETAKE/.test(typeUp)) {          // retake rows never become the main (first) entry
+        if (!e.scores[subj]) e.scores[subj] = { quizzes: {}, st: {}, pt: {}, te: {}, activities: {} };
+        e.scores[subj].retakes = e.scores[subj].retakes || {};
+        e.scores[subj].retakes[aid] = mergeRetakeRec_(e.scores[subj].retakes[aid], { attempts: [entry] });
+        return;
+      }
       if (pl.override) entry.override = pl.override;
       if (Array.isArray(pl.breakdown) && pl.breakdown.length) recBreakdown[key + '|' + ts] = pl.breakdown;
       if (!e.scores[subj]) e.scores[subj] = { quizzes: {}, st: {}, pt: {}, te: {}, activities: {} };
@@ -1033,7 +1097,9 @@ function lazyMigrateFromRecords(lrn) {
       timestamp: ts, breakdown: Array.isArray(pl.breakdown) ? pl.breakdown : []
     };
     if (pl.override) entry.override = pl.override;
-    const patch = {}; patch[subj] = {}; patch[subj][keyType] = {}; patch[subj][keyType][aid] = entry;
+    const patch = {}; patch[subj] = {};
+    if (/RETAKE/.test(typeUp)) { patch[subj].retakes = {}; patch[subj].retakes[aid] = { attempts: [entry] }; }
+    else { patch[subj][keyType] = {}; patch[subj][keyType][aid] = entry; }
     scores = mergeScores(scores, patch);
   });
   if (!base) return null;
@@ -1123,6 +1189,61 @@ function handleUpdateStudentInfo(body) {
 }
 
 /** Teacher gives a retake code directly (no student request needed). */
+/* ===== FINALIZED TERM EXAM (v5.2.0) ===== */
+const SHEET_NAME_BLUEPRINTS = 'ExamBlueprints';
+const BLUEPRINT_HEADERS = ['savedAt', 'assessmentId', 'status', 'blueprintJSON', 'savedBy'];
+
+function validAssessmentId_(aid) {
+  return /^biol[12]-(quiz[123]|st[12]|te)$/.test(String(aid || ''));
+}
+
+/** Pinakahuling naka-finalize na listahan ng tanong ng isang test, o null. Para sa lahat (estudyante rin). */
+function handleGetExamBlueprint(body) {
+  const aid = String(body.assessmentId || '');
+  if (!validAssessmentId_(aid)) return { ok: false, error: 'ERR_BAD_REQUEST: assessmentId' };
+  const sh = getOrCreateSheet(SHEET_NAME_BLUEPRINTS, BLUEPRINT_HEADERS);
+  const data = sh.getDataRange().getValues();
+  for (let i = data.length - 1; i >= 1; i--) {
+    if (String(data[i][1]) !== aid) continue;
+    if (String(data[i][2]) !== 'active') return { ok: true, blueprint: null };
+    const bp = parseJson_(String(data[i][3] || ''), null);
+    if (bp) bp.savedAt = toIso_(data[i][0]);
+    return { ok: true, blueprint: bp };
+  }
+  return { ok: true, blueprint: null };
+}
+
+function handleSaveExamBlueprint(body) {
+  requireTeacherToken(body.token);
+  const aid = String(body.assessmentId || '');
+  if (!validAssessmentId_(aid)) return { ok: false, error: 'ERR_BAD_REQUEST: assessmentId' };
+  const bp = body.blueprint;
+  if (!bp || !Array.isArray(bp.ids) || !bp.ids.length || bp.ids.length > 200) return { ok: false, error: 'ERR_BAD_REQUEST: blueprint' };
+  const clean = {
+    ids: bp.ids.map((x) => String(x).slice(0, 30)),
+    least: Array.isArray(bp.least) ? bp.least.slice(0, 10) : [],
+    added: bp.added || {}, removed: bp.removed || {},
+    total: bp.ids.length, lots: Number(bp.lots) || 0, hots: Number(bp.hots) || 0,
+    rule: bp.rule || {}, createdAt: String(bp.createdAt || new Date().toISOString()).slice(0, 40)
+  };
+  const json = JSON.stringify(clean);
+  if (json.length > 45000) return { ok: false, error: 'ERR_TOO_LARGE' };
+  const now = new Date().toISOString();
+  getOrCreateSheet(SHEET_NAME_BLUEPRINTS, BLUEPRINT_HEADERS).appendRow([now, aid, 'active', json, cleanText_(body.savedBy || 'Teacher', 60)]);
+  logEvent('saveExamBlueprint', '', aid + ' ' + clean.total + ' items');
+  clean.savedAt = now;
+  return { ok: true, blueprint: clean };
+}
+
+function handleClearExamBlueprint(body) {
+  requireTeacherToken(body.token);
+  const aid = String(body.assessmentId || '');
+  if (!validAssessmentId_(aid)) return { ok: false, error: 'ERR_BAD_REQUEST: assessmentId' };
+  getOrCreateSheet(SHEET_NAME_BLUEPRINTS, BLUEPRINT_HEADERS).appendRow([new Date().toISOString(), aid, 'cleared', '', cleanText_(body.savedBy || 'Teacher', 60)]);
+  logEvent('clearExamBlueprint', '', aid);
+  return { ok: true };
+}
+
 function handleIssueRetakeCode(body) {
   requireTeacherToken(body.token);
   const lrn = normalizeLRN(body.lrn);

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper Answers — Teacher</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/teacher.css" />
+  <style>
+    .pa-card { background:#fff; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:24px; margin-bottom:20px; }
+    .pa-form { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:14px; align-items:end; }
+    .pa-form label { display:block; font-size:0.78rem; font-weight:700; color:#455a64; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.4px; }
+    .pa-form select { width:100%; padding:10px 12px; }
+    .pa-help { background:#e8f5e9; border-radius:10px; padding:12px 14px; font-size:0.86rem; color:#1b5e20; line-height:1.6; }
+    .pa-table { width:100%; border-collapse:collapse; font-size:0.86rem; }
+    .pa-table th, .pa-table td { border-bottom:1px solid #e0e0e0; padding:8px; text-align:left; vertical-align:top; }
+    .pa-table th { background:#f5f7fa; color:#37474f; font-weight:600; position:sticky; top:0; z-index:1; }
+    .pa-ans { width:100%; min-width:500px; padding:7px 9px; border:1.5px solid #cfd8dc; border-radius:6px; font-family:Consolas,"Courier New",monospace; font-size:0.88rem; letter-spacing:0.04em; text-transform:uppercase; }
+    .pa-ans.ok { border-color:#2e7d32; background:#f1f8e9; }
+    .pa-ans.bad { border-color:#c62828; background:#ffebee; }
+    .pa-set { padding:6px; border:1.5px solid #cfd8dc; border-radius:6px; }
+    .pa-meta { font-size:0.75rem; color:#607d8b; margin-top:4px; font-family:Consolas,monospace; word-break:break-all; }
+    .pa-meta .w { color:#c62828; font-weight:700; }
+    .num { text-align:center; white-space:nowrap; }
+    .tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.72rem; font-weight:700; }
+    .tag-paper { background:#e8f5e9; color:#1b5e20; } .tag-online { background:#e3f2fd; color:#0d47a1; } .tag-over { background:#f3e5f5; color:#6a1b9a; }
+    .tag-pass { background:#e8f5e9; color:#2e7d32; } .tag-fail { background:#ffebee; color:#c62828; } .tag-none { background:#eceff1; color:#78909c; }
+    tr.saved td { background:#f1f8e9; } tr.dirty td { background:#fffde7; }
+  </style>
+</head>
+<body>
+  <header class="app-header teacher-header">
+    <div class="container flex-between">
+      <div>
+        <h1>📝 Paper Answers</h1>
+        <span class="version">v1.0.0</span>
+      </div>
+      <nav class="teacher-nav">
+        <a href="../instructor.html">🏠 Dashboard</a>
+        <a href="print-exam.html">🖨️ Print Exam</a>
+        <a href="item-analysis.html">🔬 Item Analysis</a>
+        <button onclick="TeacherAuth.logout()">🚪 Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:24px;padding-bottom:64px;">
+    <div class="pa-card">
+      <div class="pa-help">
+        <b>Para sa exam na sinagutan sa papel</b> — i-type ang sagot ng bawat estudyante para lumabas sa <b>Item Analysis</b> at Class Record, gaya ng online.<br>
+        1) I-print ang exam sa <a href="print-exam.html">Print Exam</a> (Set A / Set B). Para sa Term Exam, i-<b>Finalize</b> muna sa TOS Generator. &nbsp;
+        2) I-type ang mga letra sa ayos ng answer sheet, hal. <code>ABDCA CBDAA …</code> (puwede ang space). <code>-</code> = walang sagot. &nbsp;
+        3) Piliin ang tamang <b>Set</b> ng bawat papel, tapos <b>Save</b>.<br>
+        <b>Retake sa papel:</b> piliin ang <b>Attempt → Retake</b>. Bawat estudyante ay may sariling form (naka-print sa <a href="remediation.html">Remediation</a>); tingnan na tugma ang <b>Form code</b>.
+      </div>
+      <div class="pa-form" style="margin-top:18px;">
+        <div><label for="pa-subject">Subject</label>
+          <select id="pa-subject"><option value="biol1">General Biology 1</option><option value="biol2">General Biology 2</option></select></div>
+        <div><label for="pa-asmt">Test</label>
+          <select id="pa-asmt">
+            <option value="quiz1">Quiz 1</option><option value="quiz2">Quiz 2</option><option value="quiz3">Quiz 3</option>
+            <option value="st1">Summative Test 1</option><option value="st2">Summative Test 2</option><option value="te" selected>Term Exam</option>
+          </select></div>
+        <div><label for="pa-mode">Attempt</label>
+          <select id="pa-mode"><option value="first">First attempt (Set A / B)</option><option value="retake">Retake — Remediation (individual form)</option></select></div>
+        <div><label for="pa-section">Section</label><select id="pa-section"></select></div>
+        <div><label for="pa-show">Show</label>
+          <select id="pa-show"><option value="all">All students</option><option value="todo">Not yet encoded</option><option value="paper">Already encoded</option></select></div>
+        <div><label for="pa-shuffle">Choices on the printed copy</label>
+          <select id="pa-shuffle"><option value="1">Randomized (A–D spread)</option><option value="0">Original order</option></select></div>
+      </div>
+      <div id="pa-key" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="pa-card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+        <button id="pa-save" class="btn btn-primary" disabled>💾 Save</button>
+        <span id="pa-status" class="text-small text-muted">⏳ Loading…</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="pa-table">
+          <thead><tr><th>#</th><th>Learner</th><th>Set</th><th style="min-width:320px;">Answers (letters)</th><th class="num">Score</th><th>Now saved</th></tr></thead>
+          <tbody id="pa-body"><tr><td colspan="6" class="text-muted">⏳ Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="../config.js?v=2.6.0"></script>
+  <script src="../assets/js/app.js?v=2.6.0"></script>
+  <script src="../assets/js/store.js?v=2.6.0"></script>
+  <script src="../assets/js/retake.js?v=1.0.0"></script>
+  <script src="../assets/js/teacher-auth.js?v=2.6.0"></script>
+  <script src="../assets/js/teacher-sync-auto.js?v=2.6.0"></script>
+  <script src="../assets/js/exam-blueprint.js?v=1.0.0"></script>
+  <script src="print-exam.js?v=2.6.0"></script>
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var LETTERS = 'ABCD';
+      var PASS = 70;
+      var banks = {};
+      var rows = [];
+      var saving = false;
+      var bucketOf = function (id) { return /^quiz/.test(id) ? 'quizzes' : /^st/.test(id) ? 'st' : 'te'; };
+      var nameOf = function (u) { return (u.lastName || '') + ', ' + (u.firstName || '') + (u.middleName ? ' ' + String(u.middleName).charAt(0) + '.' : ''); };
+      var cur = function () { return { subject: $('pa-subject').value, id: $('pa-asmt').value, aid: $('pa-subject').value + '-' + $('pa-asmt').value, shuffle: $('pa-shuffle').value === '1' }; };
+
+      async function getBank() {
+        var c = cur(), k = c.aid + '|' + (c.shuffle ? 1 : 0);
+        if (banks[k]) return banks[k];
+        var bank = await PrintExam.loadBank(c.subject, c.id);          // finalized / default 60 for the TE
+        var raw = null;
+        try { raw = await (await fetch('../data/' + c.aid + '.json?v=' + encodeURIComponent(CONFIG.VERSION))).json(); } catch (e) { raw = null; }
+        var sets = {};
+        ['A', 'B'].forEach(function (L) { sets[L] = PrintExam.buildModel(bank, c.subject, c.id, L, { shuffleChoices: c.shuffle }).versions[0].items; });
+        var byId = {};
+        ((raw && raw.items) || []).concat(bank.items).forEach(function (q) { byId[String(q.id)] = q; });
+        banks[k] = { bank: bank, sets: sets, byId: byId, pool: (raw && raw.items) || bank.items };
+        return banks[k];
+      }
+
+      /* drafts survive a reload */
+      var draftKey = function () { return 'gba_paper_draft_' + cur().aid + ($('pa-mode').value === 'retake' ? '_retake' : ''); };
+      var isRetakeMode = function () { return $('pa-mode').value === 'retake'; };
+      var resultsOf = function (att) {
+        return ((att && att.breakdown) || []).filter(function (x) { return x && x.id != null; })
+          .map(function (x) { return { id: String(x.id), comp: x.competency, ok: !!(x.isCorrect || (x.given !== undefined && x.given === x.correct)) }; });
+      };
+      function retakePlanFor(u, b) {
+        var c = cur(), sc = (Store.getScores(u.lrn) || {})[c.subject] || {};
+        var plan = Retake.planRetake({
+          pool: b.pool, baseIds: b.bank.items.map(function (q) { return String(q.id); }),
+          first: (sc[bucketOf(c.id)] || {})[c.aid], rr: (sc.retakes || {})[c.aid] || null, lrn: u.lrn, testKey: c.aid, resultsOf: resultsOf
+        });
+        var shuf = true;
+        try { shuf = localStorage.getItem('gba_print_shuffle_retake') !== '0'; } catch (e) { /* default on */ }
+        plan.version = PrintExam.retakeVersion(b.pool, c.subject, c.id, u.lrn, plan, shuf);
+        return plan;
+      }
+      function loadDrafts() { try { return JSON.parse(localStorage.getItem(draftKey()) || '{}'); } catch (e) { return {}; } }
+      function saveDraft(lrn, val) {
+        try { var d = loadDrafts(); if (val) d[lrn] = val; else delete d[lrn]; localStorage.setItem(draftKey(), JSON.stringify(d)); } catch (e) { /* ignore */ }
+      }
+
+      function parse(text) {
+        var clean = String(text || '').toUpperCase().replace(/[\s,.;:|\/]+/g, '');
+        var letters = [], invalid = [];
+        for (var i = 0; i < clean.length; i++) {
+          var ch = clean.charAt(i);
+          if (LETTERS.indexOf(ch) !== -1) letters.push(ch);
+          else if (ch === '-' || ch === 'X' || ch === '_' || ch === '0') letters.push('-');
+          else { invalid.push(ch); letters.push('?'); }
+        }
+        return { letters: letters, invalid: invalid };
+      }
+
+      /** typed letters -> breakdown in the same format as the online quiz engine */
+      function grade(row, b) {
+        var set = row.plan ? row.plan.version.items : b.sets[row.set];
+        var p = parse(row.input.value);
+        var n = set.length, correct = 0, wrong = [];
+        var breakdown = set.map(function (it, i) {
+          var q = b.byId[String(it.id)];
+          var correctKey = (q.options.find(function (o) { return o.correct; }) || {}).key;
+          var L = p.letters[i], k = LETTERS.indexOf(L), given;
+          if (k >= 0 && k < it.options.length) {
+            var opt = q.options.find(function (o) { return String(o.label) === String(it.options[k]); });
+            given = opt ? opt.key : undefined;
+          }
+          var ok = given !== undefined && given === correctKey;
+          if (ok) correct++; else wrong.push(i + 1);
+          return { id: q.id, competency: q.competency, given: given, correct: correctKey, isCorrect: ok };
+        });
+        var percent = n ? Math.round(correct / n * 100) : 0;
+        return { p: p, n: n, correct: correct, percent: percent, wrong: wrong, breakdown: breakdown, valid: p.letters.length === n && !p.invalid.length };
+      }
+
+      function cloudCell(e) {
+        if (!e || e.removed) return '<span class="tag tag-none">wala pa</span>';
+        if (e.override) return '<span class="tag tag-over">OFFLINE SCORE</span> ' + esc(e.score) + '/' + esc(e.total);
+        var src = e.source === 'paper' ? '<span class="tag tag-paper">PAPER</span>' : '<span class="tag tag-online">ONLINE</span>';
+        return src + ' ' + esc(e.score) + '/' + esc(e.total) + (e.set ? ' · Set ' + esc(e.set) : '');
+      }
+
+      function paint(row, b) {
+        var g = row.g = grade(row, b);
+        var meta = row.tr.querySelector('.pa-meta-ans'), sc = row.tr.querySelector('.pa-score');
+        var empty = !row.input.value.trim();
+        row.input.className = 'pa-ans' + (empty ? '' : g.valid ? ' ok' : ' bad');
+        if (empty) { meta.innerHTML = ''; sc.innerHTML = '—'; }
+        else {
+          var msg = g.p.letters.length + ' / ' + g.n + ' items';
+          if (g.p.letters.length !== g.n) msg = '<span class="w">' + msg + (g.p.letters.length < g.n ? ' — kulang ' + (g.n - g.p.letters.length) : ' — sobra ' + (g.p.letters.length - g.n)) + '</span>';
+          if (g.p.invalid.length) msg += ' · <span class="w">hindi letra: ' + esc(g.p.invalid.join(' ')) + '</span>';
+          var blanks = g.p.letters.filter(function (x) { return x === '-'; }).length;
+          if (blanks) msg += ' · ' + blanks + ' blangko';
+          if (g.wrong.length && g.valid) msg += ' · mali: ' + g.wrong.slice(0, 25).join(', ') + (g.wrong.length > 25 ? '…' : '');
+          meta.innerHTML = msg;
+          sc.innerHTML = g.valid
+            ? '<strong>' + g.correct + '/' + g.n + '</strong><br><span class="tag ' + (g.percent >= PASS ? 'tag-pass' : 'tag-fail') + '">' + g.percent + '%</span>'
+            : '<span class="text-muted">—</span>';
+        }
+        row.dirty = !empty && (row.input.value !== row.savedValue || row.set !== row.savedSet);
+        row.tr.className = row.saved && !row.dirty ? 'saved' : row.dirty ? 'dirty' : '';
+        updateSave();
+      }
+
+      function updateSave() {
+        var ready = rows.filter(function (r) { return r.dirty && r.g && r.g.valid; }).length;
+        var bad = rows.filter(function (r) { return r.dirty && r.g && !r.g.valid; }).length;
+        $('pa-save').disabled = saving || !ready;
+        $('pa-save').textContent = '💾 Save' + (ready ? ' (' + ready + ')' : '');
+        if (!saving) $('pa-status').innerHTML = (ready ? ready + ' handa nang i-save.' : '') + (bad ? ' <span style="color:#c62828;">' + bad + ' ang may mali sa bilang o letra.</span>' : '');
+      }
+
+      async function render() {
+        var c = cur();
+        $('pa-body').innerHTML = '<tr><td colspan="6" class="text-muted">⏳ Loading test…</td></tr>';
+        var b;
+        try { b = await getBank(); }
+        catch (e) { $('pa-body').innerHTML = '<tr><td colspan="6" style="color:#c62828;">⚠️ ' + esc(e.message) + '</td></tr>'; return; }
+        var keyLine = function (L) { return b.sets[L].map(function (it) { return LETTERS.charAt(it.correctIndex); }).join('').replace(/(.{5})/g, '$1 ').trim(); };
+        $('pa-key').innerHTML =
+          (c.id === 'te' && b.bank.poolSize ? (b.bank.blueprint
+            ? '<div class="pa-help" style="background:#e3f2fd;color:#0d47a1;">🔒 Finalized Term Exam (' + esc(new Date(b.bank.blueprint.savedAt || b.bank.blueprint.createdAt).toLocaleString()) + ') · ' + b.bank.items.length + ' items</div>'
+            : '<div class="pa-help" style="background:#fff3e0;color:#e65100;">⚠️ Hindi pa naka-finalize ang Term Exam — default na 60 tanong ang ginagamit dito.</div>') : '') +
+          '<details style="margin-top:10px;"><summary style="cursor:pointer;font-size:0.85rem;color:#37474f;">Tingnan ang answer key (dapat tugma sa naka-print mong key)</summary>' +
+          '<div class="pa-meta" style="font-size:0.85rem;color:#263238;margin-top:6px;">Set A: ' + keyLine('A') + '<br>Set B: ' + keyLine('B') + '</div></details>';
+
+        var sec = $('pa-section').value, show = $('pa-show').value, drafts = loadDrafts();
+        var list = Store.getAllUsers().filter(function (u) { return !sec || u.section === sec; })
+          .sort(function (a, b2) { return nameOf(a).localeCompare(nameOf(b2)); });
+        rows = [];
+        var tbody = $('pa-body'); tbody.innerHTML = '';
+        var shown = 0;
+        if (isRetakeMode()) { renderRetakeRows(list, b, show, drafts); return; }
+        list.forEach(function (u) {
+          var e = ((((Store.getScores(u.lrn) || {})[c.subject] || {})[bucketOf(c.id)]) || {})[c.aid];
+          var isPaper = !!(e && !e.removed && e.source === 'paper' && e.paperAnswers);
+          if (show === 'todo' && isPaper) return;
+          if (show === 'paper' && !isPaper) return;
+          shown++;
+          var tr = document.createElement('tr');
+          var set0 = isPaper && e.set ? e.set : 'A';
+          tr.innerHTML = '<td>' + shown + '</td><td><strong>' + esc(nameOf(u)) + '</strong><div class="pa-meta">' + esc(u.lrn) + ' · ' + esc(u.section || '') + '</div></td>' +
+            '<td><select class="pa-set"><option value="A">A</option><option value="B">B</option></select></td>' +
+            '<td><input class="pa-ans" type="text" autocomplete="off" spellcheck="false" placeholder="ABDCA CBDAA …" /><div class="pa-meta pa-meta-ans"></div></td>' +
+            '<td class="num pa-score">—</td><td class="pa-cloud">' + cloudCell(e) + '</td>';
+          tbody.appendChild(tr);
+          var row = { u: u, tr: tr, input: tr.querySelector('.pa-ans'), setSel: tr.querySelector('.pa-set'), set: set0,
+            savedValue: isPaper ? e.paperAnswers : '', savedSet: isPaper ? e.set : set0, saved: isPaper, dirty: false };
+          row.setSel.value = set0;
+          row.input.value = drafts[u.lrn] ? drafts[u.lrn].answers : (isPaper ? e.paperAnswers : '');
+          if (drafts[u.lrn] && drafts[u.lrn].set) { row.set = drafts[u.lrn].set; row.setSel.value = row.set; }
+          row.input.addEventListener('input', function () { saveDraft(u.lrn, { answers: row.input.value, set: row.set }); paint(row, b); });
+          row.input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); var i = rows.indexOf(row); if (rows[i + 1]) rows[i + 1].input.focus(); } });
+          row.setSel.addEventListener('change', function () { row.set = row.setSel.value; saveDraft(u.lrn, { answers: row.input.value, set: row.set }); paint(row, b); });
+          rows.push(row);
+          paint(row, b);
+        });
+        if (!shown) tbody.innerHTML = '<tr><td colspan="6" class="text-muted">' + (Store.getAllUsers().length ? 'Walang estudyante na tugma sa filter.' : '⏳ Kinukuha pa ang listahan ng estudyante mula sa cloud…') + '</td></tr>';
+        updateSave();
+      }
+
+      function renderRetakeRows(list, b, show, drafts) {
+        var c = cur(), tbody = $('pa-body'), shown = 0;
+        list.forEach(function (u) {
+          var sc = (Store.getScores(u.lrn) || {})[c.subject] || {};
+          var first = (sc[bucketOf(c.id)] || {})[c.aid];
+          if (!first || first.score == null || first.override) return;
+          var rr = (sc.retakes || {})[c.aid] || null;
+          var eff = Retake.effective(first, rr), atts = Retake.attempts(rr);
+          var lastPaper = atts.filter(function (a) { return a.source === 'paper'; }).pop();
+          var needs = eff.percent < PASS;
+          if (!needs && !lastPaper) return;
+          if (show === 'todo' && !needs) return;
+          if (show === 'paper' && !lastPaper) return;
+          var plan = needs ? retakePlanFor(u, b) : null;
+          shown++;
+          var hist = 'First ' + (eff.firstPercent != null ? eff.firstPercent : eff.percent) + '%' + atts.map(function (a) { return ' · R' + a.n + ' ' + a.percent + '%' + (a.source === 'paper' ? ' (papel)' : ''); }).join('') + ' → <strong>grade ' + eff.percent + '%</strong>';
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<td>' + shown + '</td><td><strong>' + esc(nameOf(u)) + '</strong><div class="pa-meta">' + esc(u.lrn) + ' · ' + esc(u.section || '') + '</div></td>' +
+            '<td>' + (plan ? '<strong>Retake ' + plan.n + '</strong><div class="pa-meta">Form ' + esc(plan.formCode) + '</div>' : '—') + '</td>' +
+            '<td>' + (plan ? '<input class="pa-ans" type="text" autocomplete="off" spellcheck="false" placeholder="ABDCA CBDAA …" /><div class="pa-meta pa-meta-ans"></div>' : '<span class="tag tag-pass">Pasado na</span>') + '</td>' +
+            '<td class="num pa-score">—</td><td class="pa-cloud"><div class="pa-meta" style="font-size:0.8rem;">' + hist + '</div>' +
+            (plan && Retake.left(rr) <= 0 ? '<div class="pa-meta w">Naubos na ang ' + Retake.maxRetakes() + ' retake — dagdag na ito (desisyon mo).</div>' : '') + '</td>';
+          tbody.appendChild(tr);
+          if (!plan) return;
+          var row = { u: u, tr: tr, input: tr.querySelector('.pa-ans'), plan: plan, set: 'R' + plan.n, savedValue: '', savedSet: 'R' + plan.n, saved: false, dirty: false };
+          row.input.value = drafts[u.lrn] ? drafts[u.lrn].answers : '';
+          row.input.addEventListener('input', function () { saveDraft(u.lrn, { answers: row.input.value }); paint(row, b); });
+          row.input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); var i = rows.indexOf(row); if (rows[i + 1]) rows[i + 1].input.focus(); } });
+          rows.push(row);
+          paint(row, b);
+        });
+        if (!shown) tbody.innerHTML = '<tr><td colspan="6" class="text-muted">Walang estudyanteng kailangan ng retake sa filter na ito.</td></tr>';
+        updateSave();
+      }
+
+      var delay = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+      async function post(payload, tries) {
+        tries = tries || 0;
+        try {
+          var res = await fetch(CONFIG.BACKEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).then(function (r) { return r.json(); });
+          if (res && res.ok) return res;
+          throw new Error((res && res.error) || 'Backend error');
+        } catch (e) {
+          if (tries >= 3 || !/busy|lock|timeout|too long|network|fetch|RATE/i.test(String(e.message))) throw e;
+          await delay(2500 * (tries + 1));
+          return post(payload, tries + 1);
+        }
+      }
+
+      async function save() {
+        var c = cur();
+        var b = banks[c.aid + '|' + (c.shuffle ? 1 : 0)];
+        var todo = rows.filter(function (r) { return r.dirty && r.g && r.g.valid; });
+        if (!todo.length) return;
+        if (c.id === 'te' && !isRetakeMode() && b.bank.poolSize && !b.bank.blueprint && !confirm('Hindi pa naka-finalize ang Term Exam. Ise-save ito gamit ang default na 60 tanong. Ituloy?')) return;
+        saving = true; $('pa-save').disabled = true;
+        var ok = 0, failed = [];
+        for (var i = 0; i < todo.length; i++) {
+          var row = todo[i];
+          $('pa-status').textContent = '⏳ Saving ' + (i + 1) + ' / ' + todo.length + '…';
+          var g = grade(row, b);
+          var now = new Date().toISOString();
+          var letters = g.p.letters.join('').replace(/(.{5})/g, '$1 ').trim();
+          var entry = { score: g.correct, total: g.n, percent: g.percent, passed: g.percent >= PASS, breakdown: g.breakdown, timestamp: now,
+            source: 'paper', paperAnswers: letters, set: row.set };
+          var u = row.u;
+          if (row.plan) {
+            try {
+              var att = Object.assign({}, entry, { n: row.plan.n, retake: row.plan.n, formIds: row.plan.ids, formCode: row.plan.formCode, weak: row.plan.weak, source: 'paper', set: 'R' + row.plan.n });
+              await post({ action: 'saveScore', lrn: u.lrn,
+                student: { lrn: u.lrn, lastName: u.lastName, firstName: u.firstName, middleName: u.middleName || '', gradeLevel: u.gradeLevel, section: u.section },
+                subject: c.subject, type: bucketOf(c.id), assessmentId: c.aid, retake: row.plan.n,
+                score: entry.score, total: entry.total, percent: entry.percent, passed: entry.passed, breakdown: entry.breakdown, timestamp: now,
+                formIds: row.plan.ids, formCode: row.plan.formCode, weak: row.plan.weak, source: 'paper',
+                extra: { paperAnswers: letters, set: 'R' + row.plan.n } });
+              Store.saveRetake(u.lrn, c.subject, c.aid, { attempt: att });
+              ok++;
+              saveDraft(u.lrn, null);
+              var sc2 = (Store.getScores(u.lrn) || {})[c.subject] || {};
+              var eff2 = Retake.effective((sc2[bucketOf(c.id)] || {})[c.aid], (sc2.retakes || {})[c.aid]);
+              row.saved = true; row.dirty = false; row.input.disabled = true; row.tr.className = 'saved';
+              row.tr.querySelector('.pa-cloud').innerHTML = '<span class="tag tag-paper">PAPER</span> Retake ' + att.n + ': ' + att.score + '/' + att.total + ' (' + att.percent + '%) → <strong>grade ' + eff2.percent + '%</strong>';
+            } catch (e) { failed.push(nameOf(u) + ' (' + e.message + ')'); }
+            continue;
+          }
+          try {
+            await post({ action: 'saveScore', lrn: u.lrn,
+              student: { lrn: u.lrn, lastName: u.lastName, firstName: u.firstName, middleName: u.middleName || '', gradeLevel: u.gradeLevel, section: u.section },
+              subject: c.subject, type: bucketOf(c.id), assessmentId: c.aid,
+              score: entry.score, total: entry.total, percent: entry.percent, passed: entry.passed, breakdown: entry.breakdown, timestamp: now,
+              extra: { source: 'paper', paperAnswers: letters, set: row.set, printShuffled: c.shuffle } });
+            Store.saveScore(u.lrn, c.subject, bucketOf(c.id), c.aid, entry);
+            ok++;
+            row.saved = true; row.savedValue = row.input.value = letters; row.savedSet = row.set;
+            saveDraft(u.lrn, null);
+            row.tr.querySelector('.pa-cloud').innerHTML = cloudCell(entry);
+            paint(row, b);
+          } catch (e) { failed.push(nameOf(u) + ' (' + e.message + ')'); }
+        }
+        saving = false; updateSave();
+        $('pa-status').innerHTML = '✅ ' + ok + ' na-save.' + (failed.length ? ' <span style="color:#c62828;">Hindi na-save (' + failed.length + '): ' + esc(failed.join('; ')) + ' — pindutin ulit ang Save.</span>' : '');
+        APP.toast(failed.length ? '⚠️ ' + failed.length + ' hindi na-save' : '✅ ' + ok + ' na-save', failed.length ? 'warning' : 'success', 4000);
+      }
+
+      function fillSections() {
+        var sel = $('pa-section'), keep = sel.value;
+        var secs = Array.from(new Set(Store.getAllUsers().map(function (u) { return u.section; }).filter(Boolean))).sort();
+        sel.innerHTML = '<option value="">All sections</option>' + secs.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+        if (secs.indexOf(keep) !== -1) sel.value = keep; else if (secs.length) sel.value = secs[0];
+      }
+      function shuffleDefault() {
+        try { var v = localStorage.getItem('gba_print_shuffle_' + cur().aid); $('pa-shuffle').value = v === '0' ? '0' : '1'; } catch (e) { /* ignore */ }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!TeacherAuth.isLoggedIn()) return;
+        fillSections(); shuffleDefault();
+        try { var qp = new URLSearchParams(location.search); if (qp.get('subject')) $('pa-subject').value = qp.get('subject'); if (qp.get('id')) $('pa-asmt').value = qp.get('id'); if (qp.get('mode')) $('pa-mode').value = qp.get('mode'); } catch (e) { /* ignore */ }
+        shuffleDefault();
+        ['pa-subject', 'pa-asmt'].forEach(function (x) { $(x).addEventListener('change', function () { shuffleDefault(); render(); }); });
+        ['pa-section', 'pa-show', 'pa-shuffle', 'pa-mode'].forEach(function (x) { $(x).addEventListener('change', render); });
+        $('pa-save').addEventListener('click', save);
+        window.addEventListener('teacher-students-updated', function () { if (!rows.some(function (r) { return r.dirty; })) { fillSections(); render(); } });
+        window.addEventListener('beforeunload', function (e) { if (saving) { e.preventDefault(); e.returnValue = ''; } });
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -60,6 +60,7 @@
   <script src="../config.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/app.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/store.js?v=2.4.2-4b8c4cb"></script>
+  <script src="../assets/js/retake.js?v=1.0.0"></script>
   <script src="../assets/js/transmutation.js?v=2.4.2-4b8c4cb"></script>
   <script src="../assets/js/teacher-auth.js?v=2.4.2-4b8c4cb"></script>
   <script>
@@ -79,7 +80,7 @@
         const entries = [];
 
         users.forEach((u) => {
-          const scores = Store.getScores(u.lrn)[subject] || {};
+          const scores = window.Retake ? Retake.gradeView(Store.getScores(u.lrn)[subject] || {}) : (Store.getScores(u.lrn)[subject] || {});
           const data = exam === 'te' ? scores.te?.[assessmentId] : scores.st?.[assessmentId];
           if (data && data.total) {
             entries.push({

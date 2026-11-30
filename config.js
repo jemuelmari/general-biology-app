@@ -5,7 +5,7 @@
 
 const CONFIG = {
   APP_NAME: 'General Biology Online Modular Application',
-  VERSION: '2.6.0',
+  VERSION: '2.8.0',
 
   DEVELOPER: {
     name: 'JEMUEL C. MARI, MAN, RN, LPT',
@@ -30,6 +30,13 @@ const CONFIG = {
 
   // Grading (DepEd DO 8 s.2015, SHS specialized subject) — one source for every page
   PASSING_PERCENT: 70,          // raw % needed to pass a quiz / ST / TE (raw 70 -> transmuted 75)
+  // Retakes (Remediation): at most this many per quiz / ST / TE (a teacher code can allow one more).
+  MAX_RETAKES: 2,
+  // Score that goes to the grade after a retake:
+  //  'average' — average of the first attempt and the best retake, never lower than the first
+  //              (like the Recomputed Final Grade of DO 15, s. 2026)
+  //  'highest' — best attempt  ·  'latest' — last attempt
+  RETAKE_SCORE_RULE: 'average',
   ACTIVITY_PASS_PERCENT: 70,    // lesson activities (Activity 1, Activity 2, Formative)
   WEIGHTS: { ww: 0.25, pt: 0.45, ex: 0.30 },
   EX_INTERNAL: { st1: 0.30, st2: 0.30, te: 0.40 },
