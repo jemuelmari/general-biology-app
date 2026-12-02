@@ -101,7 +101,7 @@
     <div class="container flex-between">
       <div>
         <h1>📝 Assessments</h1>
-        <span class="version">v2.8.0</span>
+        <span class="version">v2.5.5</span>
       </div>
       <a href="../dashboard.html" class="btn btn-outline" style="color:#fff;border-color:#fff;font-size:0.85rem;">← Dashboard</a>
     </div>
@@ -137,14 +137,14 @@
 
   </main>
 
-  <footer class="app-footer"><p>Assessments · <span class="version">v2.8.0</span></p></footer>
+  <footer class="app-footer"><p>Assessments · <span class="version">v2.5.5</span></p></footer>
 
-  <script src="../../config.js?v=2.8.0"></script>
-  <script src="../../assets/js/app.js?v=2.8.0"></script>
-  <script src="../../assets/js/store.js?v=2.8.0"></script>
-  <script src="../../assets/js/retake.js?v=2.8.0"></script>
-  <script src="../../assets/js/security.js?v=2.8.0"></script>
-  <script src="../../assets/js/sync.js?v=2.8.0"></script>
+  <script src="../../config.js?v=2.4.2-4a6e810"></script>
+  <script src="../../assets/js/app.js?v=2.4.2-4a6e810"></script>
+  <script src="../../assets/js/store.js?v=2.4.2-4a6e810"></script>
+  <script src="../../assets/js/retake.js?v=1.0.0"></script>
+  <script src="../../assets/js/security.js?v=2.4.2-4a6e810"></script>
+  <script src="../../assets/js/sync.js?v=2.4.2-4a6e810"></script>
   <script>
     const MAX_RETAKES = (typeof CONFIG !== 'undefined' && CONFIG.MAX_RETAKES) || 2;
     const PASS_MARK = (typeof CONFIG !== 'undefined' && CONFIG.PASSING_PERCENT) || 70;
@@ -235,9 +235,37 @@
         return Math.max(byRequests, taken);
       }
 
+      /**
+       * A code redeemed on another device / browser (or before clearing the browser) leaves the
+       * request "applied" in the cloud but no unlock on THIS device. If no attempt was taken after
+       * the code was applied, the retake is still owed: restore the unlock here.
+       */
+      function restoreAppliedUnlock(assessmentId) {
+        const fullId = `${currentSubject}-${assessmentId}`;
+        if (getRetakeUnlock(assessmentId)) return;
+        const applied = allRequests.filter((r) => r.assessmentId === fullId && r.status === 'applied' && r.appliedAt)
+          .sort((x, y) => Date.parse(y.appliedAt) - Date.parse(x.appliedAt))[0];
+        if (!applied) return;
+        const at = Date.parse(applied.appliedAt);
+        const sc = Store.getScores(user.lrn)[currentSubject] || {};
+        const bucket = /^quiz/.test(assessmentId) ? 'quizzes' : /^st/.test(assessmentId) ? 'st' : 'te';
+        const first = (sc[bucket] || {})[fullId];
+        const times = [first && first.timestamp].concat(((sc.retakes || {})[fullId] || { attempts: [] }).attempts.map((x) => x && x.timestamp))
+          .map((t) => Date.parse(t || '')).filter((t) => !isNaN(t));
+        if (times.some((t) => t > at)) return;            // already used
+        try {
+          localStorage.setItem(`gba_v1_unlocked_${user.lrn}_${fullId}`, JSON.stringify({
+            unlockedAt: applied.appliedAt, requestId: applied.requestId, source: 'restored-from-cloud',
+            retakeNumber: applied.retakeNumber || 0, isFinalAttempt: !!applied.isFinalAttempt
+          }));
+          Store.unlockAssessment(user.lrn, fullId);
+        } catch (e) { /* ignore */ }
+      }
+
       function getStatus(a) {
         const scoreId = `${currentSubject}-${a.id}`;
         const score = getScore(currentSubject, a.type, a.id);
+        if (a.type !== 'pt') restoreAppliedUnlock(a.id);
         const retakeUnlock = getRetakeUnlock(a.id);
         const request = getPendingRequestFor(a.id);
         const retakesUsed = countRetakesUsed(a.id);
